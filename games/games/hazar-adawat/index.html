@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1A237E"><title>Ahmed TV - حزر فزر الأدوات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;touch-action:manipulation}
+html{height:100%;height:100vh;height:100dvh;height:100svh;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#FF1744,#FF9100,#FFEA00,#00E676,#00B0FF);min-height:100vh;min-height:100dvh;min-height:100svh;height:100vh;height:100dvh;height:100svh;height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:stretch;-webkit-align-items:stretch;align-items:stretch;padding:4px;padding:calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none}
+.game{width:100%;max-width:520px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;background:linear-gradient(145deg,#FFEA00,#FF9100,#FF4081,#7C4DFF);border:3px solid #1A237E;border-radius:20px;padding:4px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+header{flex:0 0 52px;-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:6px;background:linear-gradient(135deg,#1A237E,#651FFF);border:2px solid #FFEA00;border-radius:14px;padding:3px 6px;height:52px;min-height:52px;max-height:52px;overflow:hidden}
+.logo-img{width:42px;height:42px;min-width:42px;max-width:42px;border-radius:50%;border:2px solid #FFEA00;object-fit:cover;background:#FF9100;display:block}
+.head-txt{flex:1;-webkit-flex:1;text-align:center;line-height:1.1;overflow:hidden;min-width:0}
+.brand{font-size:16px;font-weight:900;color:#FFEA00;overflow:hidden;text-overflow:ellipsis}.names{font-size:10px;font-weight:900;color:#00E676;overflow:hidden;text-overflow:ellipsis}.ahmed{font-size:10px;font-weight:900;color:#FFEA00}
+.soundbtn{border:2px solid #FFEA00;background:linear-gradient(180deg,#00E676,#00B0FF);color:#1A237E;border-radius:16px;padding:4px 6px;font-weight:900;font-family:inherit;cursor:pointer;font-size:10px;box-shadow:0 2px 0 #1A237E;min-width:44px;-webkit-appearance:none;appearance:none}
+.panel{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;margin-top:4px;min-height:0}
+.hidden{display:none!important}
+.start-box{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:12px;text-align:center;min-height:0}
+.start-box p{font-size:15px;line-height:1.8;font-weight:900;color:#1A237E;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #1A237E}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #1A237E;border-radius:26px;padding:16px;background:linear-gradient(135deg,#00E676,#00B0FF,#651FFF);color:#FFEA00;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #1A237E;-webkit-appearance:none;appearance:none}.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1A237E}
+.score-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:8px;margin-bottom:6px;flex:0 0 auto}
+.score-bar span{flex:1;-webkit-flex:1;text-align:center;background:#00E676;border:3px solid #1A237E;padding:7px 4px;border-radius:16px;font-weight:900;color:#1A237E;font-size:13px;box-shadow:0 3px 0 #1A237E}
+.score-bar span:last-child{background:#FFEA00}
+.qbox{flex:1;-webkit-flex:1;background:linear-gradient(180deg,#B3E5FC,#00E676);border:3px solid #1A237E;border-radius:20px;padding:6px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 6px 0 #1A237E;min-height:0;overflow:hidden}
+.big-emoji{font-size:42px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:50%;width:64px;height:64px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto}
+.tools{font-size:28px;background:#FF9100;border:3px solid #1A237E;padding:6px 12px;border-radius:16px}
+.clue{font-size:15px;font-weight:900;line-height:1.6;color:#1A237E;background:#FFEA00;padding:6px 10px;border-radius:14px;border:2px solid #1A237E;max-width:100%}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;flex:0 0 auto}
+.ans{font-family:inherit;font-size:15px;font-weight:900;color:#FFEA00;background:linear-gradient(135deg,#651FFF,#00B0FF);border:3px solid #1A237E;border-radius:20px;padding:12px 6px;min-height:50px;cursor:pointer;box-shadow:0 5px 0 #1A237E;-webkit-appearance:none;appearance:none}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #1A237E}.ans.correct{background:linear-gradient(135deg,#00C853,#00E676);color:#1A237E}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:26px;margin-top:6px;font-weight:900;font-size:14px;text-align:center;color:#1A237E;background:#FFEA00;padding:5px 10px;border-radius:20px;border:2px solid #1A237E;flex:0 0 auto}
+/* كمبيوتر وشاشة كبيرة */
+@media (min-width:768px){body{padding:12px}.game{max-width:560px;border-radius:24px}.brand{font-size:18px}.clue{font-size:16px}.ans{font-size:16px;padding:14px 6px}}
+/* موبايل صغير */
+@media (max-width:360px){header{height:48px;min-height:48px}.logo-img{width:38px;height:38px;min-width:38px}.brand{font-size:14px}.names,.ahmed{font-size:9px}.big-emoji{width:56px;height:56px;font-size:36px}.clue{font-size:13px}.ans{font-size:13px;padding:10px 4px;min-height:46px}}
+/* شاشة قصيرة - التطبيق */
+@media (max-height:560px){header{height:44px;min-height:44px}.logo-img{width:36px;height:36px;min-width:36px}.big-emoji{width:48px;height:48px;font-size:32px}.qbox{gap:4px}.clue{font-size:13px}.ans{min-height:42px;padding:8px 4px}}
+</style></head>
 
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر الأدوات</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر الأدوات</div><p>شوف الأدوات<br>واختار الأداة الصح<br>100 أداة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div class="tools" id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار الأداة الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"شاكوش",emoji:"🔨",tools:"🔨 🔨 🔨",clue:"بندق بيه المسامير"},
+{job:"مفك",emoji:"🪛",tools:"🪛 🪛 🪛",clue:"بنفك بيه المسامير"},
+{job:"مفتاح",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنربط بيه الصواميل"},
+{job:"كماشة",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنشد بيها السلك والمسامير"},
+{job:"منشار",emoji:"🪚",tools:"🪚 🪚 🪚",clue:"بنقطع بيه الخشب"},
+{job:"شنيور",emoji:"🔫",tools:"🔫 🔫 🔫",clue:"بنخرم بيه الحيطة"},
+{job:"متر",emoji:"📏",tools:"📏 📏 📏",clue:"بنقيس بيه الطول"},
+{job:"ميزان",emoji:"⚖️",tools:"⚖️ ⚖️ ⚖️",clue:"بنوزن بيه وبنظبط الميل"},
+{job:"مسترة",emoji:"📏",tools:"📏 📏 📏",clue:"بنرسم بيها خط مستقيم"},
+{job:"برجل",emoji:"📐",tools:"📐 📐 📐",clue:"بنرسم بيه الدايرة"},
+{job:"مثلث",emoji:"📐",tools:"📐 📐 📐",clue:"بنرسم بيه الزاوية"},
+{job:"زاوية",emoji:"📐",tools:"📐 📐 📐",clue:"بنظبط بيها الزاوية القايمة"},
+{job:"مقص",emoji:"✂️",tools:"✂️ ✂️ ✂️",clue:"بنقص بيه الورق والقماش"},
+{job:"قطر",emoji:"🔪",tools:"🔪 🔪 🔪",clue:"بنقطع بيه الكرتون"},
+{job:"سكينة",emoji:"🔪",tools:"🔪 🔪 🔪",clue:"بنقطع بيها الأكل"},
+{job:"ساطور",emoji:"🔪",tools:"🔪 🔪 🔪",clue:"بنقطع بيه اللحمة"},
+{job:"مبرد",emoji:"🪛",tools:"🪛 🪛 🪛",clue:"بنبرد بيه الحديد"},
+{job:"صنفرة",emoji:"🧽",tools:"🧽 🧽 🧽",clue:"بننعم بيها الخشب"},
+{job:"فرشة دهان",emoji:"🖌️",tools:"🖌️ 🖌️ 🖌️",clue:"بندهن بيها الحيطة"},
+{job:"رولة دهان",emoji:"🖌️",tools:"🖌️ 🖌️ 🖌️",clue:"بندهن بيها الحيطة بسرعة"},
+{job:"جردل دهان",emoji:"🪣",tools:"🪣 🖌️ 🪣",clue:"بنحط فيه الدهان"},
+{job:"سلم",emoji:"🪜",tools:"🪜 🪜 🪜",clue:"بنطلع عليه للحتة العالية"},
+{job:"حبل",emoji:"🪢",tools:"🪢 🪢 🪢",clue:"بنربط بيه الحاجات"},
+{job:"سلسلة",emoji:"⛓️",tools:"⛓️ ⛓️ ⛓️",clue:"بنربط بيها الباب"},
+{job:"قفل",emoji:"🔒",tools:"🔒 🔒 🔒",clue:"بنقفل بيه الباب"},
+{job:"مفتاح قفل",emoji:"🔑",tools:"🔑 🔒 🔑",clue:"بنفتح بيه القفل"},
+{job:"بنسة",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنشد بيها الحاجات الصغيرة"},
+{job:"زرادية",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنقطع بيها السلك"},
+{job:"مفتاح فرنساوي",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنفك بيه الصواميل الكبيرة"},
+{job:"مفتاح إنجليزي",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنربط بيه المواسير"},
+{job:"مفتاح ألن",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"مفتاح صغير سداسي"},
+{job:"مفك صليبة",emoji:"🪛",tools:"🪛 🪛 🪛",clue:"مفك راسه على شكل صليب"},
+{job:"مفك عادي",emoji:"🪛",tools:"🪛 🪛 🪛",clue:"مفك راسه خط واحد"},
+{job:"شاكوش خشب",emoji:"🔨",tools:"🔨 🪵 🔨",clue:"شاكوش راسه خشب"},
+{job:"مطرقة",emoji:"🔨",tools:"🔨 🔨 🔨",clue:"شاكوش تقيل للحديد"},
+{job:"أجنة",emoji:"🔧",tools:"🔧 🔧 🔧",clue:"بنخلع بيها المسامير"},
+{job:"مسمار",emoji:"🔩",tools:"🔩 🔩 🔩",clue:"بندقه في الحيطة"},
+{job:"صامولة",emoji:"🔩",tools:"🔩 🔩 🔩",clue:"بنربطها في المسمار"},
+{job:"وردة",emoji:"🔩",tools:"🔩 🔩 🔩",clue:"بتتحط تحت الصامولة"},
+{job:"مسمار برمة",emoji:"🔩",tools:"🔩 🪛 🔩",clue:"مسمار بيتفك بالمفك"},
+{job:"فيشر",emoji:"🔩",tools:"🔩 🔩 🔩",clue:"بيتثبت في الحيطة للمسمار"},
+{job:"خابور",emoji:"🔩",tools:"🔩 🔩 🔩",clue:"بيتثبت في الحيطة"},
+{job:"لاصق",emoji:"🧴",tools:"🧴 🧴 🧴",clue:"بنلزق بيه الورق"},
+{job:"شمع",emoji:"🕯️",tools:"🕯️ 🕯️ 🕯️",clue:"بنلزق بيه بالمسدس"},
+{job:"مسدس شمع",emoji:"🔫",tools:"🔫 🕯️ 🔫",clue:"بيلزق بالشمع السخن"},
+{job:"سيلوتيب",emoji:"🧴",tools:"🧴 🧴 🧴",clue:"شريط لاصق شفاف"},
+{job:"شريط لحام",emoji:"🧴",tools:"🧴 🔌 🧴",clue:"بنعزل بيه السلك"},
+{job:"شريط قياس",emoji:"📏",tools:"📏 📏 📏",clue:"بنقيس بيه بالمتر"},
+{job:"بوصلة",emoji:"🧭",tools:"🧭 🧭 🧭",clue:"بتعرفنا الاتجاهات"},
+{job:"نظارة حماية",emoji:"🥽",tools:"🥽 🥽 🥽",clue:"بنلبسها عشان نحمي عينينا"},
+{job:"جوانتي",emoji:"🧤",tools:"🧤 🧤 🧤",clue:"بنلبسه في ايدينا عشان نحميها"},
+{job:"خوذة",emoji:"🪖",tools:"🪖 🪖 🪖",clue:"بنلبسها على راسنا في الموقع"},
+{job:"كمامة",emoji:"😷",tools:"😷 😷 😷",clue:"بنلبسها على وشنا من التراب"},
+{job:"كشاف",emoji:"🔦",tools:"🔦 🔦 🔦",clue:"بينور في الضلمة"},
+{job:"بطارية",emoji:"🔋",tools:"🔋 🔋 🔋",clue:"بتشغل الكشاف واللعبة"},
+{job:"سلك",emoji:"🔌",tools:"🔌 🔌 🔌",clue:"بيمشي فيه الكهربا"},
+{job:"فيشة",emoji:"🔌",tools:"🔌 🔌 🔌",clue:"بنحطها في الحيطة للكهربا"},
+{job:"مشترك",emoji:"🔌",tools:"🔌 🔌 🔌",clue:"بنوصل فيه كذا فيشة"},
+{job:"لمبة",emoji:"💡",tools:"💡 💡 💡",clue:"بتنور الأوضة"},
+{job:"دواية",emoji:"💡",tools:"💡 💡 💡",clue:"بنركب فيها اللمبة"},
+{job:"مفتاح نور",emoji:"💡",tools:"💡 💡 💡",clue:"بننور ونتفي بيه النور"},
+{job:"بريزة",emoji:"🔌",tools:"🔌 🔌 🔌",clue:"فيشة في الحيطة"},
+{job:"مفك تست",emoji:"🪛",tools:"🪛 💡 🪛",clue:"بيعرفنا فيه كهربا ولا لأ"},
+{job:"بنسة كهربا",emoji:"🔧",tools:"🔧 🔌 🔧",clue:"بنشد بيها سلك الكهربا"},
+{job:"مقص سلك",emoji:"✂️",tools:"✂️ 🔌 ✂️",clue:"بنقطع بيه سلك الكهربا"},
+{job:"خرطوم",emoji:"🪣",tools:"🪣 💦 🪣",clue:"بنملى بيه الميه"},
+{job:"ماسورة",emoji:"🔧",tools:"🔧 💦 🔧",clue:"بيمشي فيها الميه"},
+{job:"حنفية",emoji:"🚰",tools:"🚰 💦 🚰",clue:"بنفتح منها الميه"},
+{job:"محبس",emoji:"🚰",tools:"🚰 🚰 🚰",clue:"بنقفل بيه الميه"},
+{job:"مفتاح محبس",emoji:"🔧",tools:"🔧 🚰 🔧",clue:"بنفتح بيه المحبس"},
+{job:"جوان",emoji:"🔩",tools:"🔩 🔩 🔩",clue:"بيمنع تسريب الميه"},
+{job:"تفلون",emoji:"🧴",tools:"🧴 🚰 🧴",clue:"بنلفه على الماسورة"},
+{job:"مضخة",emoji:"💦",tools:"💦 💦 💦",clue:"بتسحب الميه"},
+{job:"موتور",emoji:"⚙️",tools:"⚙️ ⚙️ ⚙️",clue:"بيشغل المكنة"},
+{job:"ترس",emoji:"⚙️",tools:"⚙️ ⚙️ ⚙️",clue:"بيلف في المكنة"},
+{job:"سير",emoji:"⚙️",tools:"⚙️ ⚙️ ⚙️",clue:"بينقل الحركة في المكنة"},
+{job:"رولمان بلي",emoji:"⚙️",tools:"⚙️ ⚙️ ⚙️",clue:"بيخلي العجلة تلف بسهولة"},
+{job:"مفصلة",emoji:"🚪",tools:"🚪 🚪 🚪",clue:"الباب بيلف عليها"},
+{job:"أكرة",emoji:"🚪",tools:"🚪 🚪 🚪",clue:"بنمسكها ونفتح الباب"},
+{job:"ترباس",emoji:"🔒",tools:"🔒 🚪 🔒",clue:"بنقفل بيه الباب من جوه"},
+{job:"مزلاج",emoji:"🔒",tools:"🔒 🔒 🔒",clue:"بنقفل بيه الباب"},
+{job:"منشار حديد",emoji:"🪚",tools:"🪚 🔧 🪚",clue:"بنقطع بيه الحديد"},
+{job:"منشار خشب",emoji:"🪚",tools:"🪚 🪵 🪚",clue:"بنقطع بيه الخشب"},
+{job:"فارة",emoji:"🪛",tools:"🪛 🪵 🪛",clue:"بننعم بيها الخشب"},
+{job:"مثقاب",emoji:"🔫",tools:"🔫 🔫 🔫",clue:"بنخرم بيه الخشب والحيطة"},
+{job:"بنطة",emoji:"🔫",tools:"🔫 🔫 🔫",clue:"بتتركب في الشنيور للخرم"},
+{job:"صاروخ",emoji:"⚙️",tools:"⚙️ ⚙️ ⚙️",clue:"بنقطع بيه الحديد والرخام"},
+{job:"اسطوانة",emoji:"⚙️",tools:"⚙️ ⚙️ ⚙️",clue:"بتتركب في الصاروخ"},
+{job:"كمبروسر",emoji:"💨",tools:"💨 💨 💨",clue:"بينفخ هوا"},
+{job:"مسدس دوكو",emoji:"🖌️",tools:"🖌️ 🖌️ 🖌️",clue:"بيرش الدهان"},
+{job:"فرشة سلك",emoji:"🧹",tools:"🧹 🧹 🧹",clue:"بنضف بيها الحديد"},
+{job:"مكنسة",emoji:"🧹",tools:"🧹 🧹 🧹",clue:"بنكنس بيها الأرض"},
+{job:"جاروف",emoji:"🧹",tools:"🧹 🧹 🧹",clue:"بنلم بيه الزبالة"},
+{job:"مساحة",emoji:"🧹",tools:"🧹 🧹 🧹",clue:"بنمسح بيها الأرض"},
+{job:"جردل",emoji:"🪣",tools:"🪣 🪣 🪣",clue:"بنحط فيه الميه"},
+{job:"خرقة",emoji:"🧹",tools:"🧹 🧹 🧹",clue:"بنمحو بيها"},
+{job:"إسفنجة",emoji:"🧽",tools:"🧽 🧽 🧽",clue:"بنغسل بيها الأطباق"},
+{job:"فرشة بلاط",emoji:"🧹",tools:"🧹 🧹 🧹",clue:"بنغسل بيها البلاط"},
+{job:"سكينة معجون",emoji:"🔪",tools:"🔪 🖌️ 🔪",clue:"بنفرد بيها المعجون"},
+{job:"معجون",emoji:"🧴",tools:"🧴 🖌️ 🧴",clue:"بنقفل بيه شروخ الحيطة"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;$('bigEmoji').textContent=it.emoji;$('tools').textContent=it.tools;$('clue').textContent=it.clue;$('feedback').textContent='اختار الأداة الصح 👆';let opts=shuffle([it.job,...shuffle(all.filter(x=>x.job!==it.job)).slice(0,3).map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
