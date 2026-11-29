@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1A237E"><title>Ahmed TV - حزر فزر أي حاجة في المدرسة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;touch-action:manipulation}
+html{height:100%;height:100vh;height:100dvh;height:100svh;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0D47A1;display:flex;flex-direction:column}
+.game{width:100%;max-width:520px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;background:linear-gradient(145deg,#FFEA00,#FF9100,#FF4081,#7C4DFF);border:3px solid #1A237E;border-radius:20px;padding:5px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+header{flex:0 0 48px;-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:6px;background:linear-gradient(135deg,#1A237E,#651FFF);border:2px solid #FFEA00;border-radius:14px;padding:4px 8px;height:48px;min-height:48px;max-height:48px;overflow:hidden}
+.logo-img{width:48px;height:48px;min-width:48px;max-width:48px;border-radius:50%;border:3px solid #FFEA00;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.4);background:#FF9100;display:block}
+.head-txt{flex:1;-webkit-flex:1;text-align:center;line-height:1.1;overflow:hidden;min-width:0}
+.brand{font-size:15px;font-weight:900;color:#FFEA00;overflow:hidden;text-overflow:ellipsis}.names{font-size:10px;font-weight:900;color:#00E676;overflow:hidden;text-overflow:ellipsis}.ahmed{font-size:10px;font-weight:900;color:#FFEA00}
+.soundbtn{border:2px solid #FFEA00;background:linear-gradient(180deg,#00E676,#00B0FF);color:#1A237E;border-radius:16px;padding:4px 6px;font-weight:900;font-family:inherit;cursor:pointer;font-size:10px;box-shadow:0 2px 0 #1A237E;min-width:44px;-webkit-appearance:none;appearance:none}
+.panel{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;margin-top:4px;min-height:0}
+.hidden{display:none!important}
+.start-box{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:12px;text-align:center;min-height:0}
+.start-box p{font-size:13px;line-height:1.8;font-weight:900;color:#1A237E;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #1A237E}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #1A237E;border-radius:26px;padding:16px;background:linear-gradient(135deg,#00E676,#00B0FF,#651FFF);color:#FFEA00;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #1A237E;-webkit-appearance:none;appearance:none}.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1A237E}
+.score-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:8px;margin-bottom:6px;flex:0 0 auto}
+.score-bar span{flex:1;-webkit-flex:1;text-align:center;background:#00E676;border:3px solid #1A237E;padding:7px 4px;border-radius:16px;font-weight:900;color:#1A237E;font-size:13px;box-shadow:0 3px 0 #1A237E}
+.score-bar span:last-child{background:#FFEA00}
+.qbox{flex:1;background:linear-gradient(180deg,#B3E5FC,#00E676,#FFEA00);border:3px solid #1A237E;border-radius:20px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 4px 0 #1A237E;min-height:0;overflow:hidden}
+.big-emoji{font-size:44px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:28px;width:150px;height:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto;letter-spacing:4px}
+.tools{font-size:34px;background:#FFEA00;border:3px solid #1A237E;padding:8px 14px;border-radius:16px;line-height:1.2;min-height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #1A237E}
+.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:0 0 auto;background:linear-gradient(180deg,#00E676,#B3E5FC);border:3px solid #1A237E;border-radius:20px;padding:8px;box-shadow:0 4px 0 #1A237E}
+.ans{font-family:inherit;font-size:17px;font-weight:900;color:#FFEA00;background:linear-gradient(135deg,#651FFF,#00B0FF);border:3px solid #1A237E;border-radius:20px;padding:16px 6px;min-height:64px;cursor:pointer;box-shadow:0 5px 0 #1A237E;-webkit-appearance:none;appearance:none}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #1A237E}.ans.correct{background:linear-gradient(135deg,#00C853,#00E676);color:#1A237E}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:26px;margin-top:6px;font-weight:900;font-size:14px;text-align:center;color:#1A237E;background:#FFEA00;padding:5px 10px;border-radius:20px;border:2px solid #1A237E;flex:0 0 auto}
+/* كمبيوتر وشاشة كبيرة */
+@media (min-width:768px){body{padding:12px}.game{max-width:560px;border-radius:24px}.brand{font-size:15px}.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}.ans{font-size:16px;padding:14px 6px}}
+/* موبايل صغير */
+@media (max-width:360px){header{height:48px;min-height:48px}.logo-img{width:48px;height:48px;min-width:48px;max-width:48px}.brand{font-size:15px}.names,.ahmed{font-size:12px}.big-emoji{font-size:44px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:28px;width:150px;height:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto;letter-spacing:4px}.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}.ans{font-size:13px;padding:10px 4px;min-height:46px}}
+/* شاشة قصيرة - التطبيق */
+@media (max-height:560px){header{height:48px;min-height:48px}.logo-img{width:48px;height:48px;min-width:48px;max-width:48px}.big-emoji{font-size:44px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:28px;width:150px;height:90px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto;letter-spacing:4px}.qbox{gap:4px}.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}.ans{min-height:42px;padding:8px 4px}}
+</style></head>
 
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر أي حاجة في المدرسة</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر أي حاجة في المدرسة</div><p>شوف الأدوات<br>واختار الصح<br>100 وظيفة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div class="tools" id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"مدير المدرسة",emoji:"👔",tools:"🏫 📋 👔",clue:"بيدير المدرسة كلها"},
+{job:"وكيل المدرسة",emoji:"📋",tools:"🏫 📋 📚",clue:"بيساعد المدير"},
+{job:"طالب",emoji:"🧒",tools:"🎒 📚 ✏️",clue:"بيروح المدرسة يتعلم"},
+{job:"طالبة",emoji:"👧",tools:"🎒 📚 ✏️",clue:"بتروح المدرسة تتعلم"},
+{job:"مدرس عربي",emoji:"📖",tools:"📖 ✏️ 📚",clue:"بيعلم العربي"},
+{job:"مدرس رياضيات",emoji:"🧮",tools:"🧮 ➕ 📐",clue:"بيعلم الحساب"},
+{job:"مدرس علوم",emoji:"🔬",tools:"🔬 🧪 🧫",clue:"بيعلم العلوم والتجارب"},
+{job:"مدرس انجليزي",emoji:"🇬🇧",tools:"🇬🇧 📖 ✏️",clue:"بيعلم الانجليزي"},
+{job:"مدرس ألعاب",emoji:"⚽",tools:"⚽ 🏃 🏀",clue:"بيعلم الرياضة"},
+{job:"مدرس رسم",emoji:"🎨",tools:"🎨 🖌️ ✏️",clue:"بيعلم الرسم"},
+{job:"مدرس موسيقى",emoji:"🎵",tools:"🎵 🎹 🎤",clue:"بيعلم الموسيقى"},
+{job:"أخصائي اجتماعي",emoji:"💬",tools:"💬 📋 🧒",clue:"بيساعد العيال"},
+{job:"أمين مكتبة",emoji:"📚",tools:"📚 📖 📕",clue:"بيرتب الكتب"},
+{job:"أمين معمل",emoji:"🧪",tools:"🧪 🔬 ⚗️",clue:"بيجهز المعمل"},
+{job:"حارس المدرسة",emoji:"👮",tools:"👮 🔑 🏫",clue:"بيحرس المدرسة"},
+{job:"سائق الباص",emoji:"🚌",tools:"🚌 🚌 🚸",clue:"بيوصل العيال"},
+{job:"عاملة نظافة",emoji:"🧹",tools:"🧹 🪣 🧽",clue:"بتنضف المدرسة"},
+{job:"ممرضة المدرسة",emoji:"👩‍⚕️",tools:"👩‍⚕️ 💉 🩹",clue:"بتعالج العيال"},
+{job:"الفصل",emoji:"🏫",tools:"🏫 🪑 📚",clue:"بنتعلم فيه"},
+{job:"المكتبة",emoji:"📚",tools:"📚 📖 🪑",clue:"فيها كتب كتير"},
+{job:"المعمل",emoji:"🔬",tools:"🔬 🧪 🧫",clue:"بنعمل فيه تجارب"},
+{job:"الملعب",emoji:"⚽",tools:"⚽ 🏃 🥅",clue:"بنلعب فيه كورة"},
+{job:"المقصف",emoji:"🍔",tools:"🍔 🥤 🍫",clue:"بنشتري منه الأكل"},
+{job:"الحوش",emoji:"🏃",tools:"🏃 🏫 🌞",clue:"بنلعب فيه في الفسحة"},
+{job:"الحمام",emoji:"🚽",tools:"🚽 🧼 🚰",clue:"في المدرسة"},
+{job:"أوضة المدير",emoji:"👔",tools:"👔 🏫 📋",clue:"المدير بيقعد فيها"},
+{job:"أوضة المدرسين",emoji:"👨‍🏫",tools:"👨‍🏫 ☕ 📚",clue:"المدرسين بيقعدوا فيها"},
+{job:"السلم",emoji:"🪜",tools:"🪜 🏫 ⬆️",clue:"بنطلع عليه للدور اللي فوق"},
+{job:"البوابة",emoji:"🚪",tools:"🚪 🏫 🔑",clue:"بندخل منها المدرسة"},
+{job:"السور",emoji:"🧱",tools:"🧱 🏫 🧱",clue:"حوالين المدرسة"},
+{job:"المسرح",emoji:"🎭",tools:"🎭 🎬 🎤",clue:"بنعمل عليه حفلات"},
+{job:"أوضة الكمبيوتر",emoji:"💻",tools:"💻 ⌨️ 🖱️",clue:"فيها كمبيوترات"},
+{job:"أوضة الرسم",emoji:"🎨",tools:"🎨 🖌️ 🖼️",clue:"بنرسم فيها"},
+{job:"أوضة الموسيقى",emoji:"🎵",tools:"🎵 🎹 🎤",clue:"بنغني فيها"},
+{job:"العيادة",emoji:"🩺",tools:"🩺 💉 🩹",clue:"لو حد تعب بيروح هناك"},
+{job:"المخزن",emoji:"📦",tools:"📦 📦 🗄️",clue:"فيه حاجات المدرسة"},
+{job:"الجراج",emoji:"🚌",tools:"🚌 🚌 🅿️",clue:"الباصات بتقف فيه"},
+{job:"حديقة المدرسة",emoji:"🌳",tools:"🌳 🌸 🌿",clue:"فيها شجر وورد"},
+{job:"الملعب الكبير",emoji:"🏟️",tools:"🏟️ ⚽ 🏃",clue:"بنلعب فيه الماتشات"},
+{job:"مصلى المدرسة",emoji:"🕌",tools:"🕌 📖 🕌",clue:"بنصلي فيه"},
+{job:"السبورة",emoji:"📋",tools:"📋 ✏️ 🖊️",clue:"المدرس بيكتب عليها"},
+{job:"الطباشير",emoji:"✏️",tools:"✏️ 📋 ✍️",clue:"بنكتبه على السبورة"},
+{job:"القلم",emoji:"✏️",tools:"✏️ 📝 📚",clue:"بنكتب بيه"},
+{job:"المسطرة",emoji:"📏",tools:"📏 📐 ✏️",clue:"بنقيس بيها"},
+{job:"الأستيكة",emoji:"🧽",tools:"🧽 ✏️ 📝",clue:"بنمحي بيها الغلط"},
+{job:"البرجل",emoji:"📐",tools:"📐 ⭕ ✏️",clue:"بنرسم بيه الدايرة"},
+{job:"المقص",emoji:"✂️",tools:"✂️ 📄 🎨",clue:"بنقص بيه الورق"},
+{job:"الكراسة",emoji:"📓",tools:"📓 ✏️ 📚",clue:"بنكتب فيها"},
+{job:"الكتاب",emoji:"📕",tools:"📕 📚 📖",clue:"بنذاكر فيه"},
+{job:"الشنطة",emoji:"🎒",tools:"🎒 📚 ✏️",clue:"بنحط فيها الكتب"},
+{job:"الديسك",emoji:"🪑",tools:"🪑 📚 ✏️",clue:"بنقعد عليه في الفصل"},
+{job:"الكرسي",emoji:"🪑",tools:"🪑 🪑 🪑",clue:"بنقعد عليه"},
+{job:"الترابيزة",emoji:"🪑",tools:"🪑 📚 🪑",clue:"بنحط عليها الكتب"},
+{job:"الجرس",emoji:"🔔",tools:"🔔 🏫 ⏰",clue:"بيرن في الفسحة"},
+{job:"الساعة",emoji:"⏰",tools:"⏰ 🕐 🏫",clue:"بتعرفنا وقت الحصة"},
+{job:"الخريطة",emoji:"🗺️",tools:"🗺️ 🌍 📍",clue:"فيها دول العالم"},
+{job:"الكورة",emoji:"⚽",tools:"⚽ 🥅 🏃",clue:"بنلعب بيها"},
+{job:"الحبل",emoji:"🪢",tools:"🪢 🏃 💪",clue:"بنط بيه"},
+{job:"الطبلة",emoji:"🥁",tools:"🥁 🎵 🎶",clue:"بنطبل عليها في الطابور"},
+{job:"العلم",emoji:"🇪🇬",tools:"🇪🇬 🏫 🎵",clue:"بنحييه في الطابور"},
+{job:"الميكروفون",emoji:"🎤",tools:"🎤 🔊 🎵",clue:"بنتكلم فيه في الإذاعة"},
+{job:"السماعة",emoji:"🔊",tools:"🔊 🎵 🏫",clue:"بتطلع الصوت"},
+{job:"الكمبيوتر",emoji:"💻",tools:"💻 ⌨️ 🖱️",clue:"بنذاكر عليه"},
+{job:"التابلت",emoji:"📱",tools:"📱 💻 📚",clue:"بنذاكر عليه"},
+{job:"البروجيكتور",emoji:"📽️",tools:"📽️ 💻 🖼️",clue:"بيعرض الدرس على الحيطة"},
+{job:"المراية",emoji:"🪞",tools:"🪞 👀 🪞",clue:"بنشوف فيها وشنا"},
+{job:"النضارة",emoji:"👓",tools:"👓 📚 👀",clue:"بنلبسها عشان نشوف"},
+{job:"الزجاجة",emoji:"🍼",tools:"🍼 💦 🚰",clue:"بنشرب منها الميه"},
+{job:"السندوتش",emoji:"🥪",tools:"🥪 🍔 🍎",clue:"بناكله في الفسحة"},
+{job:"العصير",emoji:"🧃",tools:"🧃 🍊 🥤",clue:"بنشربه في الفسحة"},
+{job:"الفاكهة",emoji:"🍎",tools:"🍎 🍌 🍊",clue:"بناكلها في الفسحة"},
+{job:"البلطو",emoji:"🥼",tools:"🥼 🔬 🧪",clue:"بنلبسه في المعمل"},
+{job:"الزي المدرسي",emoji:"👕",tools:"👕 👖 🎒",clue:"بنلبسه في المدرسة"},
+{job:"الكاب",emoji:"🧢",tools:"🧢 ☀️ 🏃",clue:"بنلبسه في الشمس"},
+{job:"الشراب",emoji:"🧦",tools:"🧦 👟 🧦",clue:"بنلبسه قبل الجزمة"},
+{job:"الحصة",emoji:"📚",tools:"📚 ✏️ 🪑",clue:"بنتعلم فيها"},
+{job:"الفسحة",emoji:"🏃",tools:"🏃 🍔 ⚽",clue:"بنلعب وناكل فيها"},
+{job:"الطابور",emoji:"🏃",tools:"🏃 🇪🇬 🎵",clue:"بنقف فيه الصبح"},
+{job:"الإذاعة",emoji:"🎤",tools:"🎤 🔊 📖",clue:"بنسمعها الصبح"},
+{job:"الامتحان",emoji:"📝",tools:"📝 ✏️ 📚",clue:"بنجاوب فيه على الأسئلة"},
+{job:"الواجب",emoji:"📓",tools:"📓 ✏️ 🏠",clue:"بنعمله في البيت"},
+{job:"النشاط",emoji:"🎨",tools:"🎨 🎵 ⚽",clue:"بنعمل فيه رسم وغنا ولعب"},
+{job:"الحفلة",emoji:"🎉",tools:"🎉 🎵 🎭",clue:"بنحتفل فيها"},
+{job:"الرحلة",emoji:"🚌",tools:"🚌 🌳 🏖️",clue:"بنروحها مع المدرسة"},
+{job:"المسابقة",emoji:"🏆",tools:"🏆 📚 ⚽",clue:"بنكسب فيها جايزة"},
+{job:"التكريم",emoji:"🏅",tools:"🏅 🎉 👏",clue:"بيكرموا الشاطرين فيه"},
+{job:"الإجازة",emoji:"🏖️",tools:"🏖️ ☀️ 🎉",clue:"بنرتاح فيها من المدرسة"},
+{job:"النتيجة",emoji:"📋",tools:"📋 💯 📚",clue:"بيعرفونا درجاتنا فيها"},
+{job:"الشهادة",emoji:"📜",tools:"📜 🏆 🎓",clue:"بناخدها لما ننجح"},
+{job:"التخرج",emoji:"🎓",tools:"🎓 🎉 📜",clue:"لما نخلص المدرسة"},
+{job:"القراءة",emoji:"📖",tools:"📖 📚 👀",clue:"بنقرا القصص فيها"},
+{job:"الكتابة",emoji:"✍️",tools:"✍️ ✏️ 📓",clue:"بنكتب فيها"},
+{job:"الحساب",emoji:"🧮",tools:"🧮 ➕ 🔢",clue:"بنحسب فيها"},
+{job:"الرسم",emoji:"🎨",tools:"🎨 🖌️ 🖼️",clue:"بنرسم فيها"},
+{job:"الغناء",emoji:"🎤",tools:"🎤 🎵 🎶",clue:"بنغني فيها"},
+{job:"اللعب",emoji:"⚽",tools:"⚽ 🏃 🎲",clue:"بنلعب فيه"},
+{job:"الجري",emoji:"🏃",tools:"🏃 💨 🏅",clue:"بنجري فيه"},
+{job:"السباحة",emoji:"🏊",tools:"🏊 💦 🏅",clue:"بنعوم فيها"},
+{job:"التجربة",emoji:"🧪",tools:"🧪 🔬 ⚗️",clue:"بنجرب فيها في المعمل"},
+{job:"القصة",emoji:"📖",tools:"📖 📚 🧒",clue:"بنقراها قبل النوم"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;let lvlEmoji = it.job.includes('ابتدائي') ? '🧒' : it.job.includes('اعدادي') ? '🧑' : it.job.includes('ثانوي') ? '👨‍🎓' : '⭐'; let palette=['#FFEA00','#00E676','#00B0FF','#FF9100','#FF4081','#7C4DFF','#00E5FF','#FFD740','#69F0AE','#FF6E40']; $('bigEmoji').textContent = it.emoji + lvlEmoji; $('bigEmoji').style.background = palette[idx % 10]; $('bigEmoji').style.fontSize = '44px';$('tools').textContent=it.tools; $('tools').style.background = palette[idx % 10];$('clue').textContent='ركز كويس .. مين ده؟ 🤔 شوف الصورة والأدوات واختار الصح';$('feedback').textContent='اختار الصح 👆';let words=it.job.split(' ');let similar=all.filter(x=>x.job!==it.job && (words.some(w=>w.length>2 && x.job.includes(w))));let others=all.filter(x=>x.job!==it.job && !similar.includes(x));let distract=shuffle(similar).slice(0,3);if(distract.length<3)distract=distract.concat(shuffle(others).slice(0,3-distract.length));let opts=shuffle([it.job,...distract.map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
