@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1A237E"><title>Ahmed TV - حزر فزر الحيوانات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;touch-action:manipulation}
+html{height:100%;height:100vh;height:100dvh;height:100svh;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0D47A1;display:flex;flex-direction:column}
+.game{width:100%;max-width:520px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;background:linear-gradient(145deg,#FFEA00,#FF9100,#FF4081,#7C4DFF);border:3px solid #1A237E;border-radius:20px;padding:5px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+header{flex:0 0 64px;-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:6px;background:linear-gradient(135deg,#1A237E,#651FFF);border:2px solid #FFEA00;border-radius:14px;padding:4px 8px;height:64px;min-height:64px;max-height:64px;overflow:visible}
+.logo-img{width:64px;height:64px;min-width:64px;max-width:64px;border-radius:50%;border:3px solid #FFEA00;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.4);background:#FF9100;display:block}
+.head-txt{flex:1;-webkit-flex:1;text-align:center;line-height:1.1;overflow:hidden;min-width:0}
+.brand{font-size:20px;font-weight:900;color:#FFEA00;overflow:hidden;text-overflow:ellipsis}.names{font-size:13px;font-weight:900;color:#00E676;overflow:hidden;text-overflow:ellipsis}.ahmed{font-size:13px;font-weight:900;color:#FFEA00}
+.soundbtn{border:2px solid #FFEA00;background:linear-gradient(180deg,#00E676,#00B0FF);color:#1A237E;border-radius:16px;padding:4px 6px;font-weight:900;font-family:inherit;cursor:pointer;font-size:10px;box-shadow:0 2px 0 #1A237E;min-width:44px;-webkit-appearance:none;appearance:none}
+.panel{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;margin-top:4px;min-height:0}
+.hidden{display:none!important}
+.start-box{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:12px;text-align:center;min-height:0}
+.start-box p{font-size:13px;line-height:1.8;font-weight:900;color:#1A237E;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #1A237E}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #1A237E;border-radius:26px;padding:16px;background:linear-gradient(135deg,#00E676,#00B0FF,#651FFF);color:#FFEA00;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #1A237E;-webkit-appearance:none;appearance:none}.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1A237E}
+.score-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:8px;margin-bottom:6px;flex:0 0 auto}
+.score-bar span{flex:1;-webkit-flex:1;text-align:center;background:#00E676;border:3px solid #1A237E;padding:7px 4px;border-radius:16px;font-weight:900;color:#1A237E;font-size:13px;box-shadow:0 3px 0 #1A237E}
+.score-bar span:last-child{background:#FFEA00}
+.qbox{flex:1;background:linear-gradient(180deg,#B3E5FC,#00E676,#FFEA00);border:3px solid #1A237E;border-radius:20px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 4px 0 #1A237E;min-height:0;overflow:hidden}
+.big-emoji{font-size:48px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:28px;width:170px;height:96px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto;letter-spacing:6px}
+.tools{font-size:34px;background:#FFEA00;border:3px solid #1A237E;padding:8px 14px;border-radius:16px;line-height:1.2;min-height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #1A237E}
+.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:0 0 auto;background:linear-gradient(180deg,#00E676,#B3E5FC);border:3px solid #1A237E;border-radius:20px;padding:8px;box-shadow:0 4px 0 #1A237E}
+.ans{font-family:inherit;font-size:17px;font-weight:900;color:#FFEA00;background:linear-gradient(135deg,#651FFF,#00B0FF);border:3px solid #1A237E;border-radius:20px;padding:16px 6px;min-height:64px;cursor:pointer;box-shadow:0 5px 0 #1A237E;-webkit-appearance:none;appearance:none}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #1A237E}.ans.correct{background:linear-gradient(135deg,#00C853,#00E676);color:#1A237E}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:26px;margin-top:6px;font-weight:900;font-size:14px;text-align:center;color:#1A237E;background:#FFEA00;padding:5px 10px;border-radius:20px;border:2px solid #1A237E;flex:0 0 auto}
+/* كمبيوتر وشاشة كبيرة */
+@media (min-width:768px){body{padding:12px}.game{max-width:560px;border-radius:24px}.brand{font-size:20px}.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}.ans{font-size:16px;padding:14px 6px}}
+/* موبايل صغير */
+@media (max-width:360px){header{height:64px;min-height:64px}.logo-img{width:64px;height:64px;min-width:64px;max-width:64px}.brand{font-size:20px}.names,.ahmed{font-size:12px}.big-emoji{font-size:48px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:28px;width:170px;height:96px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto;letter-spacing:6px}.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}.ans{font-size:13px;padding:10px 4px;min-height:46px}}
+/* شاشة قصيرة - التطبيق */
+@media (max-height:560px){header{height:64px;min-height:64px}.logo-img{width:64px;height:64px;min-width:64px;max-width:64px}.big-emoji{font-size:48px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:28px;width:170px;height:96px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto;letter-spacing:6px}.qbox{gap:4px}.clue{background:#FFEA00;color:#1A237E;font-size:16px;font-weight:900;padding:6px 10px;border-radius:12px;border:2px solid #1A237E;line-height:1.3;max-width:96%}.ans{min-height:42px;padding:8px 4px}}
+</style></head>
 
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر الحيوانات</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر الحيوانات</div><p>شوف الأدوات<br>واختار الصح<br>100 وظيفة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div class="tools" id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"أسد",emoji:"🦁",tools:"🦁 👑 🌿",clue:"ملك الغابة"},
+{job:"نمر",emoji:"🐯",tools:"🐯 🐯 🌿",clue:"مخطط وبيجري بسرعة"},
+{job:"فيل",emoji:"🐘",tools:"🐘 🥜 🌿",clue:"كبير وعنده خرطوم طويل"},
+{job:"زرافة",emoji:"🦒",tools:"🦒 🍃 🌳",clue:"رقبتها طويلة قوي"},
+{job:"قرد",emoji:"🐵",tools:"🐵 🍌 🌳",clue:"بيحب الموز وبينط"},
+{job:"حمار وحشي",emoji:"🦓",tools:"🦓 ⬛ ⬜",clue:"أبيض وأسود مخطط"},
+{job:"حصان",emoji:"🐴",tools:"🐴 🏇 🌿",clue:"بنجري بيه بسرعة"},
+{job:"بقرة",emoji:"🐄",tools:"🐄 🥛 🌿",clue:"بتدينا اللبن"},
+{job:"خروف",emoji:"🐑",tools:"🐑 🐑 🌿",clue:"عنده صوف كتير"},
+{job:"معزة",emoji:"🐐",tools:"🐐 🐐 🌿",clue:"بتاكل الحشيش"},
+{job:"كلب",emoji:"🐶",tools:"🐶 🦴 🏠",clue:"صاحبنا الوفي"},
+{job:"قطة",emoji:"🐱",tools:"🐱 🐟 🏠",clue:"بتحب اللبن والسمك"},
+{job:"أرنب",emoji:"🐰",tools:"🐰 🥕 🌿",clue:"ودانه طويلة وبيحب الجزر"},
+{job:"فأر",emoji:"🐭",tools:"🐭 🧀 🏠",clue:"صغير وبيحب الجبنة"},
+{job:"هامستر",emoji:"🐹",tools:"🐹 🐹 🏠",clue:"صغير وكيوت"},
+{job:"سنجاب",emoji:"🐿️",tools:"🐿️ 🌰 🌳",clue:"بيجمع البندق"},
+{job:"دب",emoji:"🐻",tools:"🐻 🍯 🌿",clue:"بيحب العسل"},
+{job:"باندا",emoji:"🐼",tools:"🐼 🎋 🌿",clue:"بياكل البامبو"},
+{job:"ذئب",emoji:"🐺",tools:"🐺 🌕 🌿",clue:"بيعوي بالليل"},
+{job:"ثعلب",emoji:"🦊",tools:"🦊 🦊 🌿",clue:"ذكي ومكار"},
+{job:"غزال",emoji:"🦌",tools:"🦌 🌿 🌳",clue:"بيجري بسرعة ورجله خفيفة"},
+{job:"جمل",emoji:"🐪",tools:"🐪 🏜️ 🌵",clue:"سفينة الصحرا"},
+{job:"كنغر",emoji:"🦘",tools:"🦘 🇦🇺 🦘",clue:"بينط وبيحط ابنه في جيبه"},
+{job:"أخطبوط",emoji:"🐙",tools:"🐙 🌊 🐙",clue:"عنده 8 أرجل"},
+{job:"حوت",emoji:"🐋",tools:"🐋 🌊 🐋",clue:"أكبر حيوان في البحر"},
+{job:"دولفين",emoji:"🐬",tools:"🐬 🌊 🐬",clue:"ذكي وبيحب يلعب"},
+{job:"قرش",emoji:"🦈",tools:"🦈 🌊 🦷",clue:"سنانه كتير وحادة"},
+{job:"سلحفاة",emoji:"🐢",tools:"🐢 🐢 🌿",clue:"بتمشي بالراحة وعندها صدفة"},
+{job:"تمساح",emoji:"🐊",tools:"🐊 🌊 🐊",clue:"فمه كبير وسنانه حادة"},
+{job:"ثعبان",emoji:"🐍",tools:"🐍 🐍 🌿",clue:"بيزحف ومفيش رجلين"},
+{job:"ضفدع",emoji:"🐸",tools:"🐸 🌊 🐸",clue:"بينط وبيقول نقيق"},
+{job:"سحلية",emoji:"🦎",tools:"🦎 🌿 🦎",clue:"بتغير لونها"},
+{job:"حرباء",emoji:"🦎",tools:"🦎 🌿 🎨",clue:"بتغير لونها زي الورق"},
+{job:"فراشة",emoji:"🦋",tools:"🦋 🌸 🦋",clue:"جناحها ملون وجميل"},
+{job:"نحلة",emoji:"🐝",tools:"🐝 🍯 🌸",clue:"بتعمل العسل"},
+{job:"نملة",emoji:"🐜",tools:"🐜 🍞 🌿",clue:"صغيرة وبتشيل أكل تقيل"},
+{job:"عنكبوت",emoji:"🕷️",tools:"🕷️ 🕸️ 🕷️",clue:"بيعمل شبكة"},
+{job:"دودة",emoji:"🐛",tools:"🐛 🍃 🐛",clue:"بتزحف وبتاكل ورق"},
+{job:"خنفساء",emoji:"🪲",tools:"🪲 🪲 🌿",clue:"بتطير وعندها غطا"},
+{job:"صرصور",emoji:"🪳",tools:"🪳 🪳 🏠",clue:"بيجري بسرعة"},
+{job:"جرادة",emoji:"🦗",tools:"🦗 🌿 🦗",clue:"بتنط عالي"},
+{job:"فرس النهر",emoji:"🦛",tools:"🦛 🌊 🦛",clue:"كبير وبيعيش في الميه"},
+{job:"وحيد القرن",emoji:"🦏",tools:"🦏 🌿 🦏",clue:"عنده قرن على مناخيره"},
+{job:"فرس النبي",emoji:"🦗",tools:"🦗 🌿 🦗",clue:"حشرة خضرا"},
+{job:"بومة",emoji:"🦉",tools:"🦉 🌙 🦉",clue:"بتصحى بالليل وعينيها كبيرة"},
+{job:"صقر",emoji:"🦅",tools:"🦅 🦅 ☁️",clue:"بيطير عالي وبيعرف يصطاد"},
+{job:"نسر",emoji:"🦅",tools:"🦅 🏔️ 🦅",clue:"طائر كبير وقوي"},
+{job:"غراب",emoji:"🐦‍⬛",tools:"🐦‍⬛ 🐦‍⬛ 🌿",clue:"لونه أسود وذكي"},
+{job:"حمامة",emoji:"🕊️",tools:"🕊️ 🕊️ ☁️",clue:"رمز السلام"},
+{job:"عصفور",emoji:"🐦",tools:"🐦 🎵 🌳",clue:"بيغني الصبح"},
+{job:"بطة",emoji:"🦆",tools:"🦆 🌊 🦆",clue:"بتعوم في الميه"},
+{job:"وزة",emoji:"🪿",tools:"🪿 🌊 🪿",clue:"بتعوم وصوتها عالي"},
+{job:"ديك",emoji:"🐓",tools:"🐓 🌅 🐓",clue:"بيصحينا الصبح"},
+{job:"فرخة",emoji:"🐔",tools:"🐔 🥚 🐔",clue:"بتبيض البيض"},
+{job:"كتكوت",emoji:"🐥",tools:"🐥 🐥 🐥",clue:"صغير وأصفر"},
+{job:"بطريق",emoji:"🐧",tools:"🐧 ❄️ 🐧",clue:"بيعيش في التلج"},
+{job:"طاووس",emoji:"🦚",tools:"🦚 🦚 🌸",clue:"ذيله ملون وجميل"},
+{job:"نعامة",emoji:"🦩",tools:"🦩 🦩 🏜️",clue:"طائر كبير ومبيطيرش"},
+{job:"ببغاء",emoji:"🦜",tools:"🦜 🎵 🌳",clue:"بيعرف يتكلم زينا"},
+{job:"خفاش",emoji:"🦇",tools:"🦇 🌙 🦇",clue:"بينام بالنهار ويطير بالليل"},
+{job:"فلامنجو",emoji:"🦩",tools:"🦩 🌸 🌊",clue:"لونه وردي ورجله طويلة"},
+{job:"بجعة",emoji:"🦢",tools:"🦢 🌊 🦢",clue:"بيضا وجميلة وبتعوم"},
+{job:"لقلق",emoji:"🦩",tools:"🦩 🦩 🌿",clue:"رجله طويلة ومنقاره طويل"},
+{job:"كلب البحر",emoji:"🦭",tools:"🦭 🌊 🦭",clue:"بيعوم وبيحب السمك"},
+{job:"أسد البحر",emoji:"🦁",tools:"🦁 🌊 🦁",clue:"بيعوم في البحر"},
+{job:"فقمة",emoji:"🦭",tools:"🦭 🌊 🐟",clue:"بتعوم وبتاكل سمك"},
+{job:"سلطعون",emoji:"🦀",tools:"🦀 🌊 🦀",clue:"عنده مقصات وبيمشي بالجنب"},
+{job:"جمبري",emoji:"🦐",tools:"🦐 🌊 🦐",clue:"صغير ووردي في البحر"},
+{job:"حلزون",emoji:"🐌",tools:"🐌 🐌 🌿",clue:"بيمشي بالراحة وشايل بيته"},
+{job:"قوقع",emoji:"🐚",tools:"🐚 🌊 🐚",clue:"في البحر وشكله جميل"},
+{job:"نجمة البحر",emoji:"⭐",tools:"⭐ 🌊 ⭐",clue:"في البحر وشكلها نجمة"},
+{job:"قنديل البحر",emoji:"🪼",tools:"🪼 🌊 🪼",clue:"شفاف وبيعوم"},
+{job:"حصان البحر",emoji:"🐴",tools:"🐴 🌊 🐴",clue:"صغير في البحر"},
+{job:"سمكة",emoji:"🐟",tools:"🐟 🌊 🐟",clue:"بتعوم في الميه"},
+{job:"سمكة ذهبية",emoji:"🐠",tools:"🐠 🌊 🐠",clue:"لونها دهبي وجميلة"},
+{job:"سمكة قرش صغيرة",emoji:"🦈",tools:"🦈 🌊 🐟",clue:"صغيرة وسريعة"},
+{job:"سمكة المهرج",emoji:"🐠",tools:"🐠 � clown 🌊",clue:"برتقالي وأبيض"},
+{job:"تونة",emoji:"🐟",tools:"🐟 🌊 🐟",clue:"سمكة كبيرة"},
+{job:"سلمون",emoji:"🐟",tools:"🐟 🌊 🐟",clue:"سمكة وردية"},
+{job:"كابوريا",emoji:"🦀",tools:"🦀 🌊 🦀",clue:"عندها مقصات"},
+{job:"أخطبوط صغير",emoji:"🐙",tools:"🐙 🌊 🐙",clue:"صغير وعنده 8 أرجل"},
+{job:"حمار",emoji:"🫏",tools:"🫏 🫏 🌿",clue:"بيشيل الحاجات التقيلة"},
+{job:"ماعز جبلي",emoji:"🐐",tools:"🐐 ⛰️ 🐐",clue:"بيعيش في الجبل"},
+{job:"جاموسة",emoji:"🐃",tools:"🐃 🌿 🐃",clue:"بتدينا اللبن"},
+{job:"غوريلا",emoji:"🦍",tools:"🦍 🍌 🌳",clue:"قوية وكبيرة"},
+{job:"شمبانزي",emoji:"🐵",tools:"🐵 🍌 🌳",clue:"ذكي وبيحب يلعب"},
+{job:"ليمور",emoji:"🐒",tools:"🐒 🌳 🐒",clue:"عينيه كبيرة وذيله طويل"},
+{job:"كوالا",emoji:"🐨",tools:"🐨 🌿 🐨",clue:"بينام كتير وبياكل ورق"},
+{job:"دب قطبي",emoji:"🐻‍❄️",tools:"🐻‍❄️ ❄️ 🐻‍❄️",clue:"أبيض وبيعيش في التلج"},
+{job:"دب بني",emoji:"🐻",tools:"🐻 🍯 🌿",clue:"بني وبيحب العسل"},
+{job:"ثور",emoji:"🐂",tools:"🐂 🐂 🌿",clue:"قوي وعنده قرون"},
+{job:"حمار الوحش الصغير",emoji:"🦓",tools:"🦓 🦓 🌿",clue:"صغير ومخطط"},
+{job:"قط بري",emoji:"🐱",tools:"🐱 🌿 🐱",clue:"بيعيش في الغابة"},
+{job:"كلب بري",emoji:"🐶",tools:"🐶 🌿 🐶",clue:"بيعيش في الغابة"},
+{job:"أرنب بري",emoji:"🐰",tools:"🐰 🌿 🐰",clue:"سريع وودانه طويلة"},
+{job:"فيل صغير",emoji:"🐘",tools:"🐘 🐘 🌿",clue:"صغير وكيوت"},
+{job:"زرافة صغيرة",emoji:"🦒",tools:"🦒 🦒 🌳",clue:"صغيرة ورقبتها طويلة"},
+{job:"بطة صغيرة",emoji:"🐤",tools:"🐤 🌊 🐤",clue:"صغيرة وصفرا"},
+{job:"قرد صغير",emoji:"🐒",tools:"🐒 🍌 🐒",clue:"صغير وشقي"},
+{job:"كلب صغير",emoji:"🐶",tools:"🐶 🐶 🏠",clue:"صغير وكيوت"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;let lvlEmoji = it.job.includes('ابتدائي') ? '🧒' : it.job.includes('اعدادي') ? '🧑' : it.job.includes('ثانوي') ? '👨‍🎓' : '⭐'; let palette=['#FFEA00','#00E676','#00B0FF','#FF9100','#FF4081','#7C4DFF','#00E5FF','#FFD740','#69F0AE','#FF6E40']; $('bigEmoji').textContent = it.emoji + ' ' + (it.tools.split(' ').filter(x=>x.trim()).pop() || '🌿'); $('bigEmoji').style.background = palette[idx % 10]; $('bigEmoji').style.fontSize = '44px';$('tools').textContent=it.tools; $('tools').style.background = palette[idx % 10];$('clue').textContent='ركز كويس .. مين ده؟ 🤔 شوف الصورة والأدوات واختار الصح';$('feedback').textContent='اختار الصح 👆';let words=it.job.split(' ');let similar=all.filter(x=>x.job!==it.job && (words.some(w=>w.length>2 && x.job.includes(w))));let others=all.filter(x=>x.job!==it.job && !similar.includes(x));let distract=shuffle(similar).slice(0,3);if(distract.length<3)distract=distract.concat(shuffle(others).slice(0,3-distract.length));let opts=shuffle([it.job,...distract.map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
