@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#311B92"><title>Ahmed TV - حزر فزر الدول</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;touch-action:manipulation}
+html{height:100%;height:100vh;height:100dvh;height:100svh;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0D47A1;display:flex;flex-direction:column}
+.game{width:100%;max-width:520px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;background:linear-gradient(145deg,#00BCD4,#76FF03,#FF4081,#7C4DFF);border:3px solid #311B92;border-radius:20px;padding:5px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+header{flex:0 0 64px;-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:6px;background:linear-gradient(135deg,#311B92,#00BCD4);border:2px solid #18FFFF;border-radius:14px;padding:4px 8px;height:64px;min-height:64px;max-height:64px;overflow:visible}
+.logo-img{width:64px;height:64px;min-width:64px;max-width:64px;border-radius:50%;border:3px solid #18FFFF;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.4);background:#FF9100;display:block}
+.head-txt{flex:1;-webkit-flex:1;text-align:center;line-height:1.1;overflow:hidden;min-width:0}
+.brand{font-size:20px;font-weight:900;color:#18FFFF;overflow:hidden;text-overflow:ellipsis}.names{font-size:13px;font-weight:900;color:#76FF03;overflow:hidden;text-overflow:ellipsis}.ahmed{font-size:13px;font-weight:900;color:#18FFFF}
+.soundbtn{border:2px solid #18FFFF;background:linear-gradient(180deg,#76FF03,#00B0FF);color:#311B92;border-radius:16px;padding:4px 6px;font-weight:900;font-family:inherit;cursor:pointer;font-size:10px;box-shadow:0 2px 0 #311B92;min-width:44px;-webkit-appearance:none;appearance:none}
+.panel{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;margin-top:4px;min-height:0}
+.hidden{display:none!important}
+.start-box{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:12px;text-align:center;min-height:0}
+.start-box p{font-size:13px;line-height:1.8;font-weight:900;color:#311B92;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #311B92}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #311B92;border-radius:26px;padding:16px;background:linear-gradient(135deg,#76FF03,#00B0FF,#651FFF);color:#18FFFF;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #311B92;-webkit-appearance:none;appearance:none}.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #311B92}
+.score-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:8px;margin-bottom:6px;flex:0 0 auto}
+.score-bar span{flex:1;-webkit-flex:1;text-align:center;background:#76FF03;border:3px solid #311B92;padding:7px 4px;border-radius:16px;font-weight:900;color:#311B92;font-size:13px;box-shadow:0 3px 0 #311B92}
+.score-bar span:last-child{background:#FF4081}
+.qbox{flex:1;background:linear-gradient(180deg,#18FFFF,#76FF03,#FF4081);border:3px solid #311B92;border-radius:20px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 4px 0 #311B92;min-height:0;overflow:hidden}
+.big-emoji{font-size:92px;line-height:1;background:#76FF03;border:4px solid #311B92;border-radius:6px;width:220px;height:130px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #311B92;flex:0 0 auto;overflow:hidden}
+.tools{font-size:34px;background:#FF4081;border:3px solid #311B92;padding:8px 14px;border-radius:16px;line-height:1.2;min-height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #311B92}
+.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:0 0 auto;background:linear-gradient(180deg,#00BCD4,#18FFFF);border:3px solid #311B92;border-radius:20px;padding:8px;box-shadow:0 4px 0 #311B92}
+.ans{font-family:inherit;font-size:17px;font-weight:900;color:#18FFFF;background:linear-gradient(135deg,#7C4DFF,#00BCD4);border:3px solid #311B92;border-radius:20px;padding:16px 6px;min-height:64px;cursor:pointer;box-shadow:0 5px 0 #311B92;-webkit-appearance:none;appearance:none}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #311B92}.ans.correct{background:linear-gradient(135deg,#00C853,#76FF03);color:#311B92}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:26px;margin-top:6px;font-weight:900;font-size:14px;text-align:center;color:#311B92;background:#FF4081;padding:5px 10px;border-radius:20px;border:2px solid #311B92;flex:0 0 auto}
+/* كمبيوتر وشاشة كبيرة */
+@media (min-width:768px){body{padding:12px}.game{max-width:560px;border-radius:24px}.brand{font-size:20px}.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}.ans{font-size:16px;padding:14px 6px}}
+/* موبايل صغير */
+@media (max-width:360px){header{height:64px;min-height:64px}.logo-img{width:64px;height:64px;min-width:64px;max-width:64px}.brand{font-size:20px}.names,.ahmed{font-size:12px}.big-emoji{font-size:92px;line-height:1;background:#76FF03;border:4px solid #311B92;border-radius:6px;width:220px;height:130px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #311B92;flex:0 0 auto;overflow:hidden}.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}.ans{font-size:13px;padding:10px 4px;min-height:46px}}
+/* شاشة قصيرة - التطبيق */
+@media (max-height:560px){header{height:64px;min-height:64px}.logo-img{width:64px;height:64px;min-width:64px;max-width:64px}.big-emoji{font-size:92px;line-height:1;background:#76FF03;border:4px solid #311B92;border-radius:6px;width:220px;height:130px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #311B92;flex:0 0 auto;overflow:hidden}.qbox{gap:4px}.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}.ans{min-height:42px;padding:8px 4px}}
+</style></head>
 
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر الدول</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر الدول</div><p>شوف العلم والمواصفات<br>واختار الصح<br>100 دولة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"مصر",emoji:"🇪🇬",tools:"🇪🇬 🐪 🏺",clue:"أفريقيا - عاصمتها القاهرة - بيتكلموا عربي - فيها الأهرامات"},
+{job:"السعودية",emoji:"🇸🇦",tools:"🇸🇦 🕋 🐪",clue:"آسيا - عاصمتها الرياض - بيتكلموا عربي - فيها الكعبة"},
+{job:"الإمارات",emoji:"🇦🇪",tools:"🇦🇪 🏙️ 🐪",clue:"آسيا - عاصمتها أبوظبي - بيتكلموا عربي - فيها برج خليفة"},
+{job:"قطر",emoji:"🇶🇦",tools:"🇶🇦 ⚽ 🏙️",clue:"آسيا - عاصمتها الدوحة - بيتكلموا عربي"},
+{job:"الكويت",emoji:"🇰🇼",tools:"🇰🇼 🏙️ 🐪",clue:"آسيا - عاصمتها الكويت - بيتكلموا عربي"},
+{job:"البحرين",emoji:"🇧🇭",tools:"🇧🇭 🏝️ 🏙️",clue:"آسيا - عاصمتها المنامة - بيتكلموا عربي"},
+{job:"عمان",emoji:"🇴🇲",tools:"🇴🇲 🐪 🏜️",clue:"آسيا - عاصمتها مسقط - بيتكلموا عربي"},
+{job:"الأردن",emoji:"🇯🇴",tools:"🇯🇴 🏺 🐪",clue:"آسيا - عاصمتها عمان - بيتكلموا عربي - فيها البتراء"},
+{job:"لبنان",emoji:"🇱🇧",tools:"🇱🇧 🌲 🍽️",clue:"آسيا - عاصمتها بيروت - بيتكلموا عربي"},
+{job:"سوريا",emoji:"🇸🇾",tools:"🇸🇾 🏺 🍽️",clue:"آسيا - عاصمتها دمشق - بيتكلموا عربي"},
+{job:"العراق",emoji:"🇮🇶",tools:"🇮🇶 🏺 🌴",clue:"آسيا - عاصمتها بغداد - بيتكلموا عربي"},
+{job:"اليمن",emoji:"🇾🇪",tools:"🇾🇪 🏔️ ☕",clue:"آسيا - عاصمتها صنعاء - بيتكلموا عربي"},
+{job:"بوليفيا",emoji:"🇧🇴",tools:"🇧🇴 🏔️ 🦙",clue:"أمريكا الجنوبية - عاصمتها سوكري - بيتكلموا إسباني"},
+{job:"ليبيا",emoji:"🇱🇾",tools:"🇱🇾 🏜️ 🐪",clue:"أفريقيا - عاصمتها طرابلس - بيتكلموا عربي"},
+{job:"تونس",emoji:"🇹🇳",tools:"🇹🇳 🏖️ 🍽️",clue:"أفريقيا - عاصمتها تونس - بيتكلموا عربي"},
+{job:"الجزائر",emoji:"🇩🇿",tools:"🇩🇿 🏜️ ⚽",clue:"أفريقيا - عاصمتها الجزائر - بيتكلموا عربي"},
+{job:"المغرب",emoji:"🇲🇦",tools:"🇲🇦 🏜️ 🍲",clue:"أفريقيا - عاصمتها الرباط - بيتكلموا عربي"},
+{job:"موريتانيا",emoji:"🇲🇷",tools:"🇲🇷 🏜️ 🐪",clue:"أفريقيا - عاصمتها نواكشوط - بيتكلموا عربي"},
+{job:"السودان",emoji:"🇸🇩",tools:"🇸🇩 🐪 🌾",clue:"أفريقيا - عاصمتها الخرطوم - بيتكلموا عربي"},
+{job:"الصومال",emoji:"🇸🇴",tools:"🇸🇴 🐪 🌊",clue:"أفريقيا - عاصمتها مقديشو - بيتكلموا عربي"},
+{job:"جيبوتي",emoji:"🇩🇯",tools:"🇩🇯 🌊 🐪",clue:"أفريقيا - عاصمتها جيبوتي - بيتكلموا عربي"},
+{job:"جزر القمر",emoji:"🇰🇲",tools:"🇰🇲 🏝️ 🌴",clue:"أفريقيا - عاصمتها موروني - بيتكلموا عربي"},
+{job:"أمريكا",emoji:"🇺🇸",tools:"🇺🇸 🗽 🍔",clue:"أمريكا الشمالية - عاصمتها واشنطن - بيتكلموا انجليزي"},
+{job:"كندا",emoji:"🇨🇦",tools:"🇨🇦 🍁 ❄️",clue:"أمريكا الشمالية - عاصمتها أوتاوا - بيتكلموا انجليزي وفرنساوي"},
+{job:"المكسيك",emoji:"🇲🇽",tools:"🇲🇽 🌮 🌵",clue:"أمريكا الشمالية - عاصمتها مكسيكو - بيتكلموا إسباني"},
+{job:"البرازيل",emoji:"🇧🇷",tools:"🇧🇷 ⚽ 🌴",clue:"أمريكا الجنوبية - عاصمتها برازيليا - بيتكلموا برتغالي"},
+{job:"الأرجنتين",emoji:"🇦🇷",tools:"🇦🇷 ⚽ 🥩",clue:"أمريكا الجنوبية - عاصمتها بوينس آيرس - بيتكلموا إسباني"},
+{job:"تشيلي",emoji:"🇨🇱",tools:"🇨🇱 🏔️ 🍇",clue:"أمريكا الجنوبية - عاصمتها سانتياجو - بيتكلموا إسباني"},
+{job:"بيرو",emoji:"🇵🇪",tools:"🇵🇪 🏔️ 🦙",clue:"أمريكا الجنوبية - عاصمتها ليما - بيتكلموا إسباني"},
+{job:"كولومبيا",emoji:"🇨🇴",tools:"🇨🇴 ☕ 🌴",clue:"أمريكا الجنوبية - عاصمتها بوجوتا - بيتكلموا إسباني"},
+{job:"فنزويلا",emoji:"🇻🇪",tools:"🇻🇪 🛢️ 🌴",clue:"أمريكا الجنوبية - عاصمتها كاراكاس - بيتكلموا إسباني"},
+{job:"بريطانيا",emoji:"🇬🇧",tools:"🇬🇧 👑 ⚽",clue:"أوروبا - عاصمتها لندن - بيتكلموا انجليزي"},
+{job:"فرنسا",emoji:"🇫🇷",tools:"🇫🇷 🗼 🥐",clue:"أوروبا - عاصمتها باريس - بيتكلموا فرنساوي"},
+{job:"ألمانيا",emoji:"🇩🇪",tools:"🇩🇪 🚗 🍺",clue:"أوروبا - عاصمتها برلين - بيتكلموا ألماني"},
+{job:"إيطاليا",emoji:"🇮🇹",tools:"🇮🇹 🍕 🍝",clue:"أوروبا - عاصمتها روما - بيتكلموا إيطالي"},
+{job:"إسبانيا",emoji:"🇪🇸",tools:"🇪🇸 ⚽ 🥘",clue:"أوروبا - عاصمتها مدريد - بيتكلموا إسباني"},
+{job:"البرتغال",emoji:"🇵🇹",tools:"🇵🇹 ⚽ 🌊",clue:"أوروبا - عاصمتها لشبونة - بيتكلموا برتغالي"},
+{job:"هولندا",emoji:"🇳🇱",tools:"🇳🇱 🌷 🚲",clue:"أوروبا - عاصمتها أمستردام - بيتكلموا هولندي"},
+{job:"بلجيكا",emoji:"🇧🇪",tools:"🇧🇪 🍫 🍟",clue:"أوروبا - عاصمتها بروكسل - بيتكلموا فرنساوي وهولندي"},
+{job:"سويسرا",emoji:"🇨🇭",tools:"🇨🇭 🍫 🏔️",clue:"أوروبا - عاصمتها برن - بيتكلموا ألماني وفرنساوي"},
+{job:"النمسا",emoji:"🇦🇹",tools:"🇦🇹 🎵 🏔️",clue:"أوروبا - عاصمتها فيينا - بيتكلموا ألماني"},
+{job:"اليونان",emoji:"🇬🇷",tools:"🇬🇷 🏛️ 🏖️",clue:"أوروبا - عاصمتها أثينا - بيتكلموا يوناني"},
+{job:"تركيا",emoji:"🇹🇷",tools:"🇹🇷 🕌 🍢",clue:"آسيا - عاصمتها أنقرة - بيتكلموا تركي"},
+{job:"روسيا",emoji:"🇷🇺",tools:"🇷🇺 ❄️ 🏰",clue:"أوروبا - عاصمتها موسكو - بيتكلموا روسي"},
+{job:"أوكرانيا",emoji:"🇺🇦",tools:"🇺🇦 🌾 🏰",clue:"أوروبا - عاصمتها كييف - بيتكلموا أوكراني"},
+{job:"بولندا",emoji:"🇵🇱",tools:"🇵🇱 🏰 🥟",clue:"أوروبا - عاصمتها وارسو - بيتكلموا بولندي"},
+{job:"السويد",emoji:"🇸🇪",tools:"🇸🇪 ❄️ 🫐",clue:"أوروبا - عاصمتها ستوكهولم - بيتكلموا سويدي"},
+{job:"النرويج",emoji:"🇳🇴",tools:"🇳🇴 ❄️ 🐟",clue:"أوروبا - عاصمتها أوسلو - بيتكلموا نرويجي"},
+{job:"الدنمارك",emoji:"🇩🇰",tools:"🇩🇰 🧜‍♀️ 🚲",clue:"أوروبا - عاصمتها كوبنهاجن - بيتكلموا دنماركي"},
+{job:"فنلندا",emoji:"🇫🇮",tools:"🇫🇮 ❄️ 🎅",clue:"أوروبا - عاصمتها هلسنكي - بيتكلموا فنلندي"},
+{job:"أيرلندا",emoji:"🇮🇪",tools:"🇮🇪 🍀 🍺",clue:"أوروبا - عاصمتها دبلن - بيتكلموا انجليزي"},
+{job:"الإكوادور",emoji:"🇪🇨",tools:"🇪🇨 🌋 🍌",clue:"أمريكا الجنوبية - عاصمتها كيتو - بيتكلموا إسباني"},
+{job:"أوروجواي",emoji:"🇺🇾",tools:"🇺🇾 ⚽ 🥩",clue:"أمريكا الجنوبية - عاصمتها مونتفيديو - بيتكلموا إسباني"},
+{job:"باراجواي",emoji:"🇵🇾",tools:"🇵🇾 🌾 ⚽",clue:"أمريكا الجنوبية - عاصمتها أسونسيون - بيتكلموا إسباني"},
+{job:"إيران",emoji:"🇮🇷",tools:"🇮🇷 🏔️ 🍚",clue:"آسيا - عاصمتها طهران - بيتكلموا فارسي"},
+{job:"باكستان",emoji:"🇵🇰",tools:"🇵🇰 🏔️ 🍛",clue:"آسيا - عاصمتها إسلام آباد - بيتكلموا أردو"},
+{job:"الهند",emoji:"🇮🇳",tools:"🇮🇳 🍛 🕌",clue:"آسيا - عاصمتها نيودلهي - بيتكلموا هندي"},
+{job:"بنغلاديش",emoji:"🇧🇩",tools:"🇧🇩 🌾 🐟",clue:"آسيا - عاصمتها دكا - بيتكلموا بنغالي"},
+{job:"الصين",emoji:"🇨🇳",tools:"🇨🇳 🐉 🍜",clue:"آسيا - عاصمتها بكين - بيتكلموا صيني"},
+{job:"اليابان",emoji:"🇯🇵",tools:"🇯🇵 🍣 🗼",clue:"آسيا - عاصمتها طوكيو - بيتكلموا ياباني"},
+{job:"كوريا الجنوبية",emoji:"🇰🇷",tools:"🇰🇷 🎤 🍜",clue:"آسيا - عاصمتها سيول - بيتكلموا كوري"},
+{job:"كوريا الشمالية",emoji:"🇰🇵",tools:"🇰🇵 🏔️ 🍜",clue:"آسيا - عاصمتها بيونج يانج - بيتكلموا كوري"},
+{job:"تايلاند",emoji:"🇹🇭",tools:"🇹🇭 🏖️ 🍜",clue:"آسيا - عاصمتها بانكوك - بيتكلموا تايلاندي"},
+{job:"فيتنام",emoji:"🇻🇳",tools:"🇻🇳 🍜 🏖️",clue:"آسيا - عاصمتها هانوي - بيتكلموا فيتنامي"},
+{job:"إندونيسيا",emoji:"🇮🇩",tools:"🇮🇩 🏝️ 🌋",clue:"آسيا - عاصمتها جاكرتا - بيتكلموا إندونيسي"},
+{job:"ماليزيا",emoji:"🇲🇾",tools:"🇲🇾 🏙️ 🌴",clue:"آسيا - عاصمتها كوالالمبور - بيتكلموا ماليزي"},
+{job:"سنغافورة",emoji:"🇸🇬",tools:"🇸🇬 🏙️ 🦁",clue:"آسيا - عاصمتها سنغافورة - بيتكلموا انجليزي"},
+{job:"الفلبين",emoji:"🇵🇭",tools:"🇵🇭 🏝️ 🍌",clue:"آسيا - عاصمتها مانيلا - بيتكلموا فلبيني"},
+{job:"أستراليا",emoji:"🇦🇺",tools:"🇦🇺 🦘 🏖️",clue:"أوقيانوسيا - عاصمتها كانبرا - بيتكلموا انجليزي"},
+{job:"نيوزيلندا",emoji:"🇳🇿",tools:"🇳🇿 🐑 🏔️",clue:"أوقيانوسيا - عاصمتها ويلينجتون - بيتكلموا انجليزي"},
+{job:"جنوب أفريقيا",emoji:"🇿🇦",tools:"🇿🇦 🦁 🏔️",clue:"أفريقيا - عاصمتها بريتوريا - بيتكلموا انجليزي"},
+{job:"نيجيريا",emoji:"🇳🇬",tools:"🇳🇬 ⚽ 🥁",clue:"أفريقيا - عاصمتها أبوجا - بيتكلموا انجليزي"},
+{job:"كينيا",emoji:"🇰🇪",tools:"🇰🇪 🦁 🏃",clue:"أفريقيا - عاصمتها نيروبي - بيتكلموا انجليزي"},
+{job:"إثيوبيا",emoji:"🇪🇹",tools:"🇪🇹 ☕ 🏔️",clue:"أفريقيا - عاصمتها أديس أبابا - بيتكلموا أمهرية"},
+{job:"غانا",emoji:"🇬🇭",tools:"🇬🇭 ⚽ 🍫",clue:"أفريقيا - عاصمتها أكرا - بيتكلموا انجليزي"},
+{job:"الكاميرون",emoji:"🇨🇲",tools:"🇨🇲 ⚽ 🦁",clue:"أفريقيا - عاصمتها ياوندي - بيتكلموا فرنساوي"},
+{job:"السنغال",emoji:"🇸🇳",tools:"🇸🇳 ⚽ 🥁",clue:"أفريقيا - عاصمتها داكار - بيتكلموا فرنساوي"},
+{job:"كوت ديفوار",emoji:"🇨🇮",tools:"🇨🇮 ⚽ 🍫",clue:"أفريقيا - عاصمتها أبيدجان - بيتكلموا فرنساوي"},
+{job:"مدغشقر",emoji:"🇲🇬",tools:"🇲🇬 🦎 🌴",clue:"أفريقيا - عاصمتها أنتاناناريفو - بيتكلموا فرنساوي"},
+{job:"زيمبابوي",emoji:"🇿🇼",tools:"🇿🇼 🦁 🏞️",clue:"أفريقيا - عاصمتها هراري - بيتكلموا انجليزي"},
+{job:"زامبيا",emoji:"🇿🇲",tools:"🇿🇲 🦁 🏞️",clue:"أفريقيا - عاصمتها لوساكا - بيتكلموا انجليزي"},
+{job:"أنجولا",emoji:"🇦🇴",tools:"🇦🇴 🛢️ 🌴",clue:"أفريقيا - عاصمتها لواندا - بيتكلموا برتغالي"},
+{job:"المجر",emoji:"🇭🇺",tools:"🇭🇺 🏰 🍲",clue:"أوروبا - عاصمتها بودابست - بيتكلموا مجري"},
+{job:"التشيك",emoji:"🇨🇿",tools:"🇨🇿 🏰 🍺",clue:"أوروبا - عاصمتها براغ - بيتكلموا تشيكي"},
+{job:"رومانيا",emoji:"🇷🇴",tools:"🇷🇴 🏰 🧛",clue:"أوروبا - عاصمتها بوخارست - بيتكلموا روماني"},
+{job:"بلغاريا",emoji:"🇧🇬",tools:"🇧🇬 🏔️ 🌹",clue:"أوروبا - عاصمتها صوفيا - بيتكلموا بلغاري"},
+{job:"كرواتيا",emoji:"🇭🇷",tools:"🇭🇷 🏖️ ⚽",clue:"أوروبا - عاصمتها زغرب - بيتكلموا كرواتي"},
+{job:"صربيا",emoji:"🇷🇸",tools:"🇷🇸 🏰 🎾",clue:"أوروبا - عاصمتها بلجراد - بيتكلموا صربي"},
+{job:"أيسلندا",emoji:"🇮🇸",tools:"🇮🇸 ❄️ 🌋",clue:"أوروبا - عاصمتها ريكيافيك - بيتكلموا أيسلندي"},
+{job:"لوكسمبورج",emoji:"🇱🇺",tools:"🇱🇺 🏰 💰",clue:"أوروبا - عاصمتها لوكسمبورج - بيتكلموا فرنساوي"},
+{job:"موناكو",emoji:"🇲🇨",tools:"🇲🇨 🏎️ 🎰",clue:"أوروبا - عاصمتها موناكو - بيتكلموا فرنساوي"},
+{job:"الفاتيكان",emoji:"🇻🇦",tools:"🇻🇦 ⛪ 🕊️",clue:"أوروبا - عاصمتها الفاتيكان - بيتكلموا إيطالي"},
+{job:"أندورا",emoji:"🇦🇩",tools:"🇦🇩 🏔️ ⛷️",clue:"أوروبا - عاصمتها أندورا - بيتكلموا كتالوني"},
+{job:"سان مارينو",emoji:"🇸🇲",tools:"🇸🇲 🏰 🏔️",clue:"أوروبا - عاصمتها سان مارينو - بيتكلموا إيطالي"},
+{job:"مالطا",emoji:"🇲🇹",tools:"🇲🇹 🏖️ 🏰",clue:"أوروبا - عاصمتها فاليتا - بيتكلموا مالطي"},
+{job:"قبرص",emoji:"🇨🇾",tools:"🇨🇾 🏖️ 🫒",clue:"أوروبا - عاصمتها نيقوسيا - بيتكلموا يوناني"},
+{job:"جورجيا",emoji:"🇬🇪",tools:"🇬🇪 🏔️ 🍷",clue:"آسيا - عاصمتها تبليسي - بيتكلموا جورجي"},
+{job:"أرمينيا",emoji:"🇦🇲",tools:"🇦🇲 🏔️ 🍇",clue:"آسيا - عاصمتها يريفان - بيتكلموا أرميني"},
+{job:"أذربيجان",emoji:"🇦🇿",tools:"🇦🇿 🛢️ 🏔️",clue:"آسيا - عاصمتها باكو - بيتكلموا أذري"},
+{job:"كازاخستان",emoji:"🇰🇿",tools:"🇰🇿 🏔️ 🐎",clue:"آسيا - عاصمتها أستانا - بيتكلموا كازاخي"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+let brandLogos={"تويوتا": "Ⓣ تويوتا", "هيونداي": "🅷 هيونداي", "كيا": "Ⓚ كيا", "نيسان": "🅽 نيسان", "مرسيدس": "✪ مرسيدس", "بي ام دبليو": "🔵 بي ام", "أودي": "◎◎◎◎ أودي", "فولكس": "Ⓥ فولكس", "هوندا": "🏍️ هوندا", "مازدا": "Ⓜ مازدا", "شيفروليه": "✚ شيفروليه", "فورد": "Ⓕ فورد", "رينو": "◆ رينو", "بيجو": "🦁 بيجو", "فيات": "🇮🇹 فيات", "سوزوكي": "🛵 سوزوكي", "ميتسوبيشي": "🔶 ميتسوبيشي", "سكودا": "🦅 سكودا", "سيات": "🇪🇸 سيات", "جيب": "🟫 جيب"};
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;let lvlEmoji = it.job.includes('ابتدائي') ? '🧒' : it.job.includes('اعدادي') ? '🧑' : it.job.includes('ثانوي') ? '👨‍🎓' : '⭐'; let palette=['#18FFFF','#76FF03','#FF4081','#00BCD4','#7C4DFF','#FF6D00','#00E5FF','#FFD740','#69F0AE','#FF80AB']; $('bigEmoji').textContent = it.emoji; $('bigEmoji').style.background = palette[idx % 10]; $('bigEmoji').style.fontSize = '44px';$('tools').textContent=it.tools; $('tools').style.background = palette[idx % 10];$('clue').textContent=it.clue;$('feedback').textContent='اختار الصح 👆';let words=it.job.split(' ');let similar=all.filter(x=>x.job!==it.job && (words.some(w=>w.length>2 && x.job.includes(w))));let others=all.filter(x=>x.job!==it.job && !similar.includes(x));let distract=shuffle(similar).slice(0,3);if(distract.length<3)distract=distract.concat(shuffle(others).slice(0,3-distract.length));let opts=shuffle([it.job,...distract.map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
