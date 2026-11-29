@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1A237E"><title>Ahmed TV - حزر فزر الأكلات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;touch-action:manipulation}
+html{height:100%;height:100vh;height:100dvh;height:100svh;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#FF1744,#FF9100,#FFEA00,#00E676,#00B0FF);min-height:100vh;min-height:100dvh;min-height:100svh;height:100vh;height:100dvh;height:100svh;height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:stretch;-webkit-align-items:stretch;align-items:stretch;padding:4px;padding:calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none}
+.game{width:100%;max-width:520px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;background:linear-gradient(145deg,#FFEA00,#FF9100,#FF4081,#7C4DFF);border:3px solid #1A237E;border-radius:20px;padding:4px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+header{flex:0 0 52px;-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:6px;background:linear-gradient(135deg,#1A237E,#651FFF);border:2px solid #FFEA00;border-radius:14px;padding:3px 6px;height:52px;min-height:52px;max-height:52px;overflow:hidden}
+.logo-img{width:42px;height:42px;min-width:42px;max-width:42px;border-radius:50%;border:2px solid #FFEA00;object-fit:cover;background:#FF9100;display:block}
+.head-txt{flex:1;-webkit-flex:1;text-align:center;line-height:1.1;overflow:hidden;min-width:0}
+.brand{font-size:16px;font-weight:900;color:#FFEA00;overflow:hidden;text-overflow:ellipsis}.names{font-size:10px;font-weight:900;color:#00E676;overflow:hidden;text-overflow:ellipsis}.ahmed{font-size:10px;font-weight:900;color:#FFEA00}
+.soundbtn{border:2px solid #FFEA00;background:linear-gradient(180deg,#00E676,#00B0FF);color:#1A237E;border-radius:16px;padding:4px 6px;font-weight:900;font-family:inherit;cursor:pointer;font-size:10px;box-shadow:0 2px 0 #1A237E;min-width:44px;-webkit-appearance:none;appearance:none}
+.panel{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;margin-top:4px;min-height:0}
+.hidden{display:none!important}
+.start-box{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:12px;text-align:center;min-height:0}
+.start-box p{font-size:15px;line-height:1.8;font-weight:900;color:#1A237E;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #1A237E}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #1A237E;border-radius:26px;padding:16px;background:linear-gradient(135deg,#00E676,#00B0FF,#651FFF);color:#FFEA00;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #1A237E;-webkit-appearance:none;appearance:none}.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1A237E}
+.score-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:8px;margin-bottom:6px;flex:0 0 auto}
+.score-bar span{flex:1;-webkit-flex:1;text-align:center;background:#00E676;border:3px solid #1A237E;padding:7px 4px;border-radius:16px;font-weight:900;color:#1A237E;font-size:13px;box-shadow:0 3px 0 #1A237E}
+.score-bar span:last-child{background:#FFEA00}
+.qbox{flex:1;-webkit-flex:1;background:linear-gradient(180deg,#B3E5FC,#00E676);border:3px solid #1A237E;border-radius:20px;padding:6px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 6px 0 #1A237E;min-height:0;overflow:hidden}
+.big-emoji{font-size:42px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:50%;width:64px;height:64px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;box-shadow:0 4px 0 #1A237E;flex:0 0 auto}
+.tools{font-size:28px;background:#FF9100;border:3px solid #1A237E;padding:6px 12px;border-radius:16px}
+.clue{font-size:15px;font-weight:900;line-height:1.6;color:#1A237E;background:#FFEA00;padding:6px 10px;border-radius:14px;border:2px solid #1A237E;max-width:100%}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;flex:0 0 auto}
+.ans{font-family:inherit;font-size:15px;font-weight:900;color:#FFEA00;background:linear-gradient(135deg,#651FFF,#00B0FF);border:3px solid #1A237E;border-radius:20px;padding:12px 6px;min-height:50px;cursor:pointer;box-shadow:0 5px 0 #1A237E;-webkit-appearance:none;appearance:none}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #1A237E}.ans.correct{background:linear-gradient(135deg,#00C853,#00E676);color:#1A237E}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:26px;margin-top:6px;font-weight:900;font-size:14px;text-align:center;color:#1A237E;background:#FFEA00;padding:5px 10px;border-radius:20px;border:2px solid #1A237E;flex:0 0 auto}
+/* كمبيوتر وشاشة كبيرة */
+@media (min-width:768px){body{padding:12px}.game{max-width:560px;border-radius:24px}.brand{font-size:18px}.clue{font-size:16px}.ans{font-size:16px;padding:14px 6px}}
+/* موبايل صغير */
+@media (max-width:360px){header{height:48px;min-height:48px}.logo-img{width:38px;height:38px;min-width:38px}.brand{font-size:14px}.names,.ahmed{font-size:9px}.big-emoji{width:56px;height:56px;font-size:36px}.clue{font-size:13px}.ans{font-size:13px;padding:10px 4px;min-height:46px}}
+/* شاشة قصيرة - التطبيق */
+@media (max-height:560px){header{height:44px;min-height:44px}.logo-img{width:36px;height:36px;min-width:36px}.big-emoji{width:48px;height:48px;font-size:32px}.qbox{gap:4px}.clue{font-size:13px}.ans{min-height:42px;padding:8px 4px}}
+</style></head>
 
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر الأكلات</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر الأكلات</div><p>شوف الأدوات<br>واختار الأكلة الصح<br>100 أكلة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div class="tools" id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار الأكلة الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"فول",emoji:"🫘",tools:"🫘 🍋 🫒",clue:"فطار مصري بالزيت والليمون"},
+{job:"طعمية",emoji:"🧆",tools:"🧆 🫘 🍞",clue:"أقراص مقلية من الفول"},
+{job:"كشري",emoji:"🍚",tools:"🍚 🍝 🧅",clue:"رز ومكرونة وعدس وبصل"},
+{job:"محشي",emoji:"🍆",tools:"🍆 🍚 🍅",clue:"خضار محشي رز وطماطم"},
+{job:"ملوخية",emoji:"🥬",tools:"🥬 🍲 🧄",clue:"خضار أخضر بالشوربة والتوم"},
+{job:"فتة",emoji:"🍖",tools:"🍖 🍚 🍞",clue:"رز وعيش وشوربة ولحمة"},
+{job:"كبسة",emoji:"🍚",tools:"🍚 🍗 🥕",clue:"رز بالفراخ والجزر"},
+{job:"بيتزا",emoji:"🍕",tools:"🍕 🧀 🍅",clue:"عجينة بالجبنة والطماطم"},
+{job:"برجر",emoji:"🍔",tools:"🍔 🥩 🧀",clue:"ساندوتش لحمة وجبنة"},
+{job:"شاورما",emoji:"🌯",tools:"🌯 🥩 🧄",clue:"لحمة ملفوفة في عيش بالتومية"},
+{job:"كباب",emoji:"🍢",tools:"🍢 🥩 🔥",clue:"لحمة مشوية على السيخ"},
+{job:"كفتة",emoji:"🍢",tools:"🍢 🥩 🔥",clue:"لحمة مفرومة مشوية"},
+{job:"فراخ مشوية",emoji:"🍗",tools:"🍗 🔥 🍋",clue:"فراخ على الفحم بالليمون"},
+{job:"فراخ مقلية",emoji:"🍗",tools:"🍗 🍟 🍗",clue:"فراخ مقرمشة بالزيت"},
+{job:"سمك مشوي",emoji:"🐟",tools:"🐟 🔥 🍋",clue:"سمك على الفحم بالليمون"},
+{job:"سمك مقلي",emoji:"🐟",tools:"🐟 🍟 🍋",clue:"سمك مقلي مقرمش"},
+{job:"جمبري",emoji:"🦐",tools:"🦐 🍋 🧄",clue:"جمبري بالليمون والتوم"},
+{job:"مكرونة",emoji:"🍝",tools:"🍝 🍅 🧀",clue:"مكرونة بالصلصة والجبنة"},
+{job:"مكرونة بشاميل",emoji:"🍝",tools:"🍝 🧀 🥛",clue:"مكرونة باللحمة والبشاميل"},
+{job:"رز باللبن",emoji:"🍚",tools:"🍚 🥛 🍯",clue:"رز حلو باللبن والعسل"},
+{job:"مهلبية",emoji:"🍮",tools:"🍮 🥛 🌹",clue:"حلو باللبن وماء الورد"},
+{job:"أم علي",emoji:"🍮",tools:"🍮 🥛 🥜",clue:"حلو باللبن والمكسرات"},
+{job:"كنافة",emoji:"🍰",tools:"🍰 🧀 🍯",clue:"حلو بالجبنة والشربات"},
+{job:"بسبوسة",emoji:"🍰",tools:"🍰 🍯 🥜",clue:"حلو بالسميد والشربات"},
+{job:"قطايف",emoji:"🥞",tools:"🥞 🧀 🍯",clue:"حلو محشي جبنة ومقلي"},
+{job:"بلح الشام",emoji:"🍩",tools:"🍩 🍯 🍩",clue:"حلو مقلي بالشربات"},
+{job:"زلابية",emoji:"🍩",tools:"🍩 🍯 🍩",clue:"كور عجين مقلية بالشربات"},
+{job:"عسل أسود",emoji:"🍯",tools:"🍯 🍯 🍞",clue:"عسل مع الطحينة والعيش"},
+{job:"طحينة",emoji:"🥜",tools:"🥜 🍯 🍞",clue:"طحينة بالعسل"},
+{job:"جبنة رومي",emoji:"🧀",tools:"🧀 🍞 🧀",clue:"جبنة صفرا ناشفة"},
+{job:"جبنة قريش",emoji:"🧀",tools:"🧀 🍅 🫒",clue:"جبنة بيضا بالطماطم"},
+{job:"بيض مقلي",emoji:"🍳",tools:"🍳 🍳 🍞",clue:"بيض في الطاسة بالسمنة"},
+{job:"بيض مسلوق",emoji:"🥚",tools:"🥚 🥚 🍞",clue:"بيض مسلوق في الميه"},
+{job:"أومليت",emoji:"🍳",tools:"🍳 🧀 🍅",clue:"بيض بالجبنة والطماطم"},
+{job:"بطاطس محمرة",emoji:"🍟",tools:"🍟 🍟 🧂",clue:"بطاطس مقلية بالملح"},
+{job:"بطاطس مهروسة",emoji:"🥔",tools:"🥔 🧈 🥛",clue:"بطاطس مهروسة بالزبدة"},
+{job:"شوربة عدس",emoji:"🍲",tools:"🍲 🥕 🍋",clue:"شوربة عدس بالجزر والليمون"},
+{job:"شوربة خضار",emoji:"🍲",tools:"🍲 🥕 🥦",clue:"شوربة خضار مشكل"},
+{job:"سلطة",emoji:"🥗",tools:"🥗 🍅 🥒",clue:"خضار مقطع بالليمون"},
+{job:"سلطة فواكه",emoji:"🍓",tools:"🍓 🍌 🍎",clue:"فواكه مقطعة مع بعض"},
+{job:"تفاح",emoji:"🍎",tools:"🍎 🍎 🍎",clue:"فاكهة حمرا مقرمشة"},
+{job:"موز",emoji:"🍌",tools:"🍌 🍌 🍌",clue:"فاكهة صفرا طويلة"},
+{job:"برتقال",emoji:"🍊",tools:"🍊 🍊 🍊",clue:"فاكهة برتقالي بالفيتامين"},
+{job:"مانجو",emoji:"🥭",tools:"🥭 🥭 🥭",clue:"فاكهة صفرا حلوة قوي"},
+{job:"فراولة",emoji:"🍓",tools:"🍓 🍓 🍓",clue:"فاكهة حمرا صغيرة حلوة"},
+{job:"عنب",emoji:"🍇",tools:"🍇 🍇 🍇",clue:"فاكهة عناقيد حلوة"},
+{job:"بطيخ",emoji:"🍉",tools:"🍉 🍉 🍉",clue:"فاكهة كبيرة حمرا من جوه"},
+{job:"شمام",emoji:"🍈",tools:"🍈 🍈 🍈",clue:"فاكهة صفرا من جوه حلوة"},
+{job:"أناناس",emoji:"🍍",tools:"🍍 🍍 🍍",clue:"فاكهة شوكها من بره"},
+{job:"كيوي",emoji:"🥝",tools:"🥝 🥝 🥝",clue:"فاكهة بني من بره أخضر من جوه"},
+{job:"خوخ",emoji:"🍑",tools:"🍑 🍑 🍑",clue:"فاكهة ناعمة حلوة"},
+{job:"كمثرى",emoji:"🍐",tools:"🍐 🍐 🍐",clue:"فاكهة خضرا حلوة"},
+{job:"تين",emoji:"🫒",tools:"🫒 🫒 🫒",clue:"فاكهة صغيرة حلوة"},
+{job:"بلح",emoji:"🌴",tools:"🌴 🌴 🌴",clue:"تمر من النخلة"},
+{job:"رمان",emoji:"🍎",tools:"🍎 🍎 🍎",clue:"فاكهة حبها أحمر"},
+{job:"جوافة",emoji:"🍈",tools:"🍈 🍈 🍈",clue:"فاكهة خضرا ريحتها حلوة"},
+{job:"ليمون",emoji:"🍋",tools:"🍋 🍋 🍋",clue:"فاكهة صفرا حامضة"},
+{job:"جزر",emoji:"🥕",tools:"🥕 🥕 🥕",clue:"خضار برتقالي الأرنب بيحبه"},
+{job:"خيار",emoji:"🥒",tools:"🥒 🥒 🥒",clue:"خضار أخضر طويل"},
+{job:"طماطم",emoji:"🍅",tools:"🍅 🍅 🍅",clue:"خضار أحمر للسلطة"},
+{job:"بصل",emoji:"🧅",tools:"🧅 🧅 🧅",clue:"بيخلي العين تدمع"},
+{job:"ثوم",emoji:"🧄",tools:"🧄 🧄 🧄",clue:"ريحته قوية للطبخ"},
+{job:"فلفل",emoji:"🫑",tools:"🫑 🫑 🫑",clue:"خضار أخضر أو أحمر"},
+{job:"باذنجان",emoji:"🍆",tools:"🍆 🍆 🍆",clue:"خضار موف للمسقعة"},
+{job:"كوسة",emoji:"🥒",tools:"🥒 🥒 🥒",clue:"خضار أخضر للمحشي"},
+{job:"قرنبيط",emoji:"🥦",tools:"🥦 🥦 🥦",clue:"خضار أبيض مقلي"},
+{job:"كرنب",emoji:"🥬",tools:"🥬 🥬 🥬",clue:"خضار أخضر للمحشي"},
+{job:"سبانخ",emoji:"🥬",tools:"🥬 🥬 🥬",clue:"خضار أخضر بالحديد"},
+{job:"بامية",emoji:"🥒",tools:"🥒 🍅 🥒",clue:"خضار صغير بالصلصة"},
+{job:"فاصوليا",emoji:"🫘",tools:"🫘 🍅 🫘",clue:"خضار بالصلصة والرز"},
+{job:"لوبيا",emoji:"🫘",tools:"🫘 🫘 🫘",clue:"حبوب بيضا بالصلصة"},
+{job:"عدس",emoji:"🫘",tools:"🫘 🍲 🫘",clue:"حبوب للشوربة والكشري"},
+{job:"حمص",emoji:"🫘",tools:"🫘 🍋 🫘",clue:"حمص بالطحينة والليمون"},
+{job:"ترمس",emoji:"🫘",tools:"🫘 🧂 🫘",clue:"ترمس مملح للتسالي"},
+{job:"ذرة",emoji:"🌽",tools:"🌽 🌽 🌽",clue:"درة صفرا مشوية"},
+{job:"فشار",emoji:"🍿",tools:"🍿 🍿 🍿",clue:"درة منفوشة للسينما"},
+{job:"آيس كريم",emoji:"🍦",tools:"🍦 🍨 🍦",clue:"حلو ساقع بالحليب"},
+{job:"كيك",emoji:"🍰",tools:"🍰 🍰 🍰",clue:"تورتة حلوة بالكريمة"},
+{job:"دونات",emoji:"🍩",tools:"🍩 🍩 🍩",clue:"كعكة مدورة بالشوكولاتة"},
+{job:"كرواسون",emoji:"🥐",tools:"🥐 🥐 🥐",clue:"فطير مورق بالزبدة"},
+{job:"توست",emoji:"🍞",tools:"🍞 🍞 🍞",clue:"عيش مربعات للفطار"},
+{job:"عيش بلدي",emoji:"🍞",tools:"🍞 🍞 🍞",clue:"عيش مصري بالردة"},
+{job:"فينو",emoji:"🥖",tools:"🥖 🥖 🥖",clue:"عيش طويل للساندوتشات"},
+{job:"ساندوتش جبنة",emoji:"🥪",tools:"🥪 🧀 🥪",clue:"عيش بالجبنة"},
+{job:"ساندوتش فول",emoji:"🥪",tools:"🥪 🫘 🥪",clue:"عيش بالفول"},
+{job:"ساندوتش بيض",emoji:"🥪",tools:"🥪 🍳 🥪",clue:"عيش بالبيض"},
+{job:"ساندوتش طعمية",emoji:"🥪",tools:"🥪 🧆 🥪",clue:"عيش بالطعمية"},
+{job:"ساندوتش شاورما",emoji:"🌯",tools:"🌯 🥩 🌯",clue:"عيش بالشاورما"},
+{job:"ساندوتش كبدة",emoji:"🥪",tools:"🥪 🥩 🥪",clue:"عيش بالكبدة الاسكندراني"},
+{job:"كبدة",emoji:"🥩",tools:"🥩 🫑 🥩",clue:"كبدة بالفلفل"},
+{job:"سجق",emoji:"🌭",tools:"🌭 🌭 🌭",clue:"سجق بالصلصة"},
+{job:"هوت دوج",emoji:"🌭",tools:"🌭 🌭 🌭",clue:"ساندوتش سجق طويل"},
+{job:"ناجتس",emoji:"🍗",tools:"🍗 🍗 🍗",clue:"فراخ مقرمشة صغيرة"},
+{job:"ستربس",emoji:"🍗",tools:"🍗 🍗 🍗",clue:"شرايح فراخ مقرمشة"},
+{job:"شيش طاووق",emoji:"🍢",tools:"🍢 🍗 🍢",clue:"فراخ مشوية على السيخ"},
+{job:"مقلوبة",emoji:"🍚",tools:"🍚 🍆 🍚",clue:"رز مقلوب بالباذنجان"},
+{job:"مسقعة",emoji:"🍆",tools:"🍆 🍅 🍆",clue:"باذنجان بالصلصة"},
+{job:"صينية بطاطس",emoji:"🥔",tools:"🥔 🍅 🥔",clue:"بطاطس بالطماطم في الفرن"},
+{job:"رقاق",emoji:"🍞",tools:"🍞 🥩 🍞",clue:"رقاق باللحمة المفرومة"},
+{job:"جلاش",emoji:"🍞",tools:"🍞 🧀 🍞",clue:"جلاش بالجبنة"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;$('bigEmoji').textContent=it.emoji;$('tools').textContent=it.tools;$('clue').textContent=it.clue;$('feedback').textContent='اختار الأكلة الصح 👆';let opts=shuffle([it.job,...shuffle(all.filter(x=>x.job!==it.job)).slice(0,3).map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
