@@ -1,1 +1,145 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><title>حزر فزر المهن</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#FF1744,#FF9100,#FFEA00,#00E676,#00B0FF);height:100vh;height:100dvh;display:flex;justify-content:center;padding:8px}
+.game{width:100%;max-width:500px;height:100%;display:flex;flex-direction:column;background:linear-gradient(145deg,#FFEA00,#FF9100,#FF4081,#7C4DFF);border:4px solid #1A237E;border-radius:24px;padding:6px 8px 8px;box-shadow:0 20px 50px #0009;overflow:hidden}
+header{flex-shrink:0;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1A237E,#651FFF);border:3px solid #FFEA00;border-radius:16px;padding:5px 8px;min-height:64px}.logo-img{width:52px;height:52px;min-width:52px;border-radius:50%;border:3px solid #FFEA00;object-fit:cover;background:#FF9100;box-shadow:0 0 0 2px #1A237E}.head-txt{flex:1;text-align:center;line-height:1.2}.brand{font-size:19px;font-weight:900;color:#FFEA00}.names{font-size:12px;font-weight:900;color:#00E676}.ahmed{font-size:11px;font-weight:900;color:#FFEA00}.soundbtn{border:2px solid #FFEA00;background:linear-gradient(180deg,#00E676,#00B0FF);color:#1A237E;border-radius:20px;padding:7px 8px;font-weight:900;font-family:inherit;cursor:pointer;font-size:11px;box-shadow:0 3px 0 #1A237E}.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;margin-top:6px}
+.hidden{display:none!important}
+.start-box{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center}
+.big-title{font-size:30px;font-weight:900;color:#1A237E;background:#FFEA00;padding:10px 18px;border-radius:20px;border:3px solid #1A237E;box-shadow:0 5px 0 #1A237E}
+.start-box p{font-size:15px;line-height:1.8;font-weight:900;color:#1A237E;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #1A237E}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #1A237E;border-radius:26px;padding:16px;background:linear-gradient(135deg,#00E676,#00B0FF,#651FFF);color:#FFEA00;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #1A237E}
+.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1A237E}
+.score-bar{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.score-bar span{flex:1;text-align:center;background:#00E676;border:3px solid #1A237E;padding:8px 4px;border-radius:18px;font-weight:900;color:#1A237E;font-size:13px;box-shadow:0 3px 0 #1A237E}
+.score-bar span:last-child{background:#FFEA00}
+.qbox{flex:1;background:linear-gradient(180deg,#B3E5FC,#00E676);border:3px solid #1A237E;border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:0 6px 0 #1A237E}
+.big-emoji{font-size:60px;line-height:1;background:#FFEA00;border:3px solid #1A237E;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #1A237E}
+.tools{font-size:34px;background:#FF9100;border:3px solid #1A237E;padding:6px 12px;border-radius:18px}
+.clue{font-size:17px;font-weight:900;line-height:1.6;color:#1A237E;background:#FFEA00;padding:10px 12px;border-radius:16px;border:2px solid #1A237E}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ans{font-family:inherit;font-size:15px;font-weight:900;color:#FFEA00;background:linear-gradient(135deg,#651FFF,#00B0FF);border:3px solid #1A237E;border-radius:20px;padding:16px 6px;min-height:60px;cursor:pointer;box-shadow:0 5px 0 #1A237E}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #1A237E}.ans.correct{background:linear-gradient(135deg,#00C853,#00E676);color:#1A237E}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:28px;margin-top:10px;font-weight:900;font-size:14px;text-align:center;color:#1A237E;background:#FFEA00;padding:6px 10px;border-radius:20px;border:2px solid #1A237E}
+</style></head>
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر المهن</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر المهن</div><p>شوف الأدوات<br>واختار المهنة الصح<br>100 مهنة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div class="tools" id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار المهنة الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"دكتور",emoji:"👨‍⚕️",tools:"🩺 💉 💊",clue:"بيعالج الناس في المستشفى"},
+{job:"معلم",emoji:"👨‍🏫",tools:"📚 ✏️ 📏",clue:"بيعلم الأطفال في المدرسة"},
+{job:"فلاح",emoji:"👨‍🌾",tools:"🌾 🚜 🥕",clue:"بيزرع الأرض ويحصد القمح"},
+{job:"طباخ",emoji:"👨‍🍳",tools:"🍳 🍲 🔪",clue:"بيعمل أكل جميل في المطبخ"},
+{job:"رجل إطفاء",emoji:"👨‍🚒",tools:"🚒 🔥 🧯",clue:"بيطفي النار وينقذ الناس"},
+{job:"ظابط شرطة",emoji:"👮",tools:"🚓 🚨 👮",clue:"بيحمي الناس ويمسك الحرامي"},
+{job:"طيار",emoji:"👨‍✈️",tools:"✈️ 🛩️ 🧑‍✈️",clue:"بيسوق الطيارة في السما"},
+{job:"مهندس",emoji:"👷",tools:"📐 🏗️ 📏",clue:"بيبني العمارات والكباري"},
+{job:"صياد",emoji:"🎣",tools:"🎣 🐟 🚤",clue:"بيصطاد السمك من البحر"},
+{job:"نجار",emoji:"🪚",tools:"🪚 🔨 🪵",clue:"بيعمل الكراسي والترابيزات من الخشب"},
+{job:"سباك",emoji:"🔧",tools:"🔧 🔩 🚰",clue:"بيصلح الحنفيات والمواسير"},
+{job:"كهربائي",emoji:"💡",tools:"💡 🔌 🔋",clue:"بيصلح الكهربا والنور"},
+{job:"خياط",emoji:"🧵",tools:"🧵 ✂️ 👕",clue:"بيفصل الهدوم بالمقص والخيط"},
+{job:"حلاق",emoji:"💈",tools:"✂️ 💈 🪮",clue:"بيقص الشعر في الصالون"},
+{job:"جزار",emoji:"🥩",tools:"🥩 🔪 🥓",clue:"بيبيع اللحمة في الجزارة"},
+{job:"خباز",emoji:"🍞",tools:"🍞 🥖 🔥",clue:"بيعمل العيش والفينو"},
+{job:"سائق",emoji:"🚕",tools:"🚕 🚌 🚗",clue:"بيسوق العربية والتاكسي"},
+{job:"ممرضة",emoji:"👩‍⚕️",tools:"💉 🩹 🏥",clue:"بتساعد الدكتور في المستشفى"},
+{job:"مغني",emoji:"🎤",tools:"🎤 🎵 🎶",clue:"بيغني أغاني حلوة على المسرح"},
+{job:"رسام",emoji:"🎨",tools:"🎨 🖌️ 🖼️",clue:"بيرسم لوحات جميلة بالألوان"},
+{job:"لاعب كورة",emoji:"⚽",tools:"⚽ 🥅 👟",clue:"بيلعب كورة ويجيب أجوان"},
+{job:"مدرس موسيقى",emoji:"🎹",tools:"🎹 🎻 🎺",clue:"بيعلم الأطفال يعزفوا"},
+{job:"فنان",emoji:"🎭",tools:"🎭 🎬 🎪",clue:"بيمثل في المسرح والسينما"},
+{job:"صحفي",emoji:"📰",tools:"📰 ✍️ 📷",clue:"بيكتب الأخبار في الجرنال"},
+{job:"مصور",emoji:"📷",tools:"📷 📸 🎞️",clue:"بيصور الناس والأماكن الجميلة"},
+{job:"طبيب أسنان",emoji:"🦷",tools:"🦷 🪥 💉",clue:"بيعالج الأسنان والضروس"},
+{job:"بيطري",emoji:"🐾",tools:"🐾 🐶 🐱",clue:"بيعالج الحيوانات"},
+{job:"قاضي",emoji:"⚖️",tools:"⚖️ 📜 🔨",clue:"بيحكم بين الناس بالعدل"},
+{job:"محامي",emoji:"⚖️",tools:"📚 ⚖️ ✍️",clue:"بيدافع عن الناس في المحكمة"},
+{job:"عامل نظافة",emoji:"🧹",tools:"🧹 🧺 🗑️",clue:"بينضف الشوارع والبيوت"},
+{job:"صيدلي",emoji:"💊",tools:"💊 🧪 🏥",clue:"بيبيع الدوا في الصيدلية"},
+{job:"مهندس كمبيوتر",emoji:"💻",tools:"💻 ⌨️ 🖥️",clue:"بيصلح الكمبيوتر ويعمل برامج"},
+{job:"مطور ألعاب",emoji:"🎮",tools:"🎮 🕹️ 💻",clue:"بيعمل ألعاب للأطفال"},
+{job:"طبيب عيون",emoji:"👁️",tools:"👁️ 👓 🔦",clue:"بيعالج العيون والنظر"},
+{job:"طبيب أطفال",emoji:"👶",tools:"👶 🍼 💉",clue:"بيعالج الأطفال الصغيرين"},
+{job:"جراح",emoji:"🩺",tools:"🩺 🔪 🏥",clue:"بيعمل عمليات في المستشفى"},
+{job:"مدير مدرسة",emoji:"🏫",tools:"🏫 📋 📚",clue:"بيدير المدرسة والمعلمين"},
+{job:"أستاذ جامعة",emoji:"🎓",tools:"🎓 📚 🔬",clue:"بيعلم الطلبة في الجامعة"},
+{job:"عالم",emoji:"🔬",tools:"🔬 🧪 ⚗️",clue:"بيعمل أبحاث واكتشافات"},
+{job:"رائد فضاء",emoji:"🚀",tools:"🚀 🌙 🛰️",clue:"بيسافر الفضاء بالصاروخ"},
+{job:"فلكي",emoji:"🔭",tools:"🔭 🌟 🌙",clue:"بيدرس النجوم والكواكب"},
+{job:"جيولوجي",emoji:"⛰️",tools:"⛰️ 🪨 🔍",clue:"بيدرس الجبال والصخور"},
+{job:"بحار",emoji:"⚓",tools:"⚓ 🚢 🌊",clue:"بيسوق السفينة في البحر"},
+{job:"قبطان",emoji:"🚢",tools:"🚢 ⚓ 🧭",clue:"قائد السفينة في البحر"},
+{job:"غواص",emoji:"🤿",tools:"🤿 🐠 🌊",clue:"بينزل تحت الميه يشوف السمك"},
+{job:"منقذ",emoji:"🏊",tools:"🏊 🛟 🏖️",clue:"بينقذ الناس اللي بتغرق"},
+{job:"مدرب سباحة",emoji:"🏊",tools:"🏊 🏅 🏖️",clue:"بيعلم الأطفال السباحة"},
+{job:"مدرب كورة",emoji:"⚽",tools:"⚽ 📋 🏃",clue:"بيدرب فريق الكورة"},
+{job:"حكم كورة",emoji:"⚽",tools:"⚽ 📯 🟨",clue:"بيحكم ماتش الكورة"},
+{job:"بائع خضار",emoji:"🥦",tools:"🥦 🥕 🍅",clue:"بيبيع الخضار في السوق"},
+{job:"بائع فاكهة",emoji:"🍎",tools:"🍎 🍌 🍊",clue:"بيبيع الفاكهة في السوق"},
+{job:"بائع عسل",emoji:"🍯",tools:"🍯 🐝 🌼",clue:"بيبيع العسل من النحل"},
+{job:"بائع لبن",emoji:"🥛",tools:"🥛 🐄 🧀",clue:"بيبيع اللبن والجبنة"},
+{job:"بائع ورد",emoji:"🌹",tools:"🌹 🌸 💐",clue:"بيبيع الورد الجميل"},
+{job:"بائع جرايد",emoji:"📰",tools:"📰 📚 🚲",clue:"بيبيع الجرايد في الشارع"},
+{job:"ساعي بريد",emoji:"📬",tools:"📬 ✉️ 📦",clue:"بيوصل الجوابات والطرود"},
+{job:"عامل دليفري",emoji:"🛵",tools:"🛵 📦 🍕",clue:"بيوصل الأكل والطلبات"},
+{job:"سائق أتوبيس",emoji:"🚌",tools:"🚌 🚏 🎫",clue:"بيسوق الأتوبيس الكبير"},
+{job:"سائق قطار",emoji:"🚂",tools:"🚂 🛤️ 🚉",clue:"بيسوق القطر"},
+{job:"سائق تاكسي",emoji:"🚕",tools:"🚕 💰 🗺️",clue:"بيوصل الناس بالتاكسي"},
+{job:"ميكانيكي",emoji:"🔧",tools:"🔧 🚗 ⚙️",clue:"بيصلح العربيات"},
+{job:"سمكري",emoji:"🔨",tools:"🔨 🚗 🎨",clue:"بيصلح صاج العربية"},
+{job:"حداد",emoji:"🔥",tools:"🔥 ⚒️ 🛠️",clue:"بيشكل الحديد بالنار"},
+{job:"نقاش",emoji:"🎨",tools:"🎨 🖌️ 🪣",clue:"بيلون الحيطة بالدهان"},
+{job:"بناء",emoji:"🧱",tools:"🧱 🏗️ 🏠",clue:"بيبني البيوت بالطوب"},
+{job:"مبلط",emoji:"🧱",tools:"🧱 📐 🔨",clue:"بيركب البلاط والسيراميك"},
+{job:"زجاجي",emoji:"🪟",tools:"🪟 🔍 ✂️",clue:"بيركب الإزاز للشبابيك"},
+{job:"ترزي",emoji:"🧵",tools:"🧵 👔 ✂️",clue:"بيفصل البدل والهدوم"},
+{job:"كوافيرة",emoji:"💇‍♀️",tools:"💇‍♀️ 💄 💅",clue:"بتعمل شعر ومكياج الستات"},
+{job:"مكياج",emoji:"💄",tools:"💄 💅 💋",clue:"بيعمل مكياج للعرايس"},
+{job:"عطار",emoji:"🌿",tools:"🌿 🧴 🌸",clue:"بيبيع الأعشاب والعطور"},
+{job:"مزارع فراخ",emoji:"🐔",tools:"🐔 🥚 🌾",clue:"بيربي الفراخ ويبيع البيض"},
+{job:"مزارع بقر",emoji:"🐄",tools:"🐄 🥛 🌾",clue:"بيربي البقر ويبيع اللبن"},
+{job:"راعي غنم",emoji:"🐑",tools:"🐑 🌾 🐕",clue:"بيرعى الغنم في الحقل"},
+{job:"صانع حلويات",emoji:"🍬",tools:"🍬 🍰 🍫",clue:"بيعمل الحلويات والكيك"},
+{job:"صانع آيس كريم",emoji:"🍦",tools:"🍦 🍨 🍧",clue:"بيعمل الآيس كريم"},
+{job:"صانع عصير",emoji:"🧃",tools:"🧃 🍊 🍋",clue:"بيعمل العصير الفريش"},
+{job:"قهوجي",emoji:"☕",tools:"☕ 🫖 🍵",clue:"بيعمل القهوة والشاي"},
+{job:"سماك",emoji:"🐟",tools:"🐟 🦐 🦀",clue:"بيبيع السمك في السوق"},
+{job:"فران",emoji:"🔥",tools:"🔥 🍞 🥖",clue:"بيخبز العيش في الفرن"},
+{job:"عامل فرن",emoji:"🍕",tools:"🍕 🔥 🧀",clue:"بيعمل البيتزا في الفرن"},
+{job:"طباخ حلويات",emoji:"🍰",tools:"🍰 🍩 🧁",clue:"بيعمل الكيك والتورتة"},
+{job:"شيف",emoji:"👨‍🍳",tools:"👨‍🍳 🍽️ 🍲",clue:"كبير الطباخين في المطعم"},
+{job:"جرسون",emoji:"🍽️",tools:"🍽️ 🍔 🥤",clue:"بيقدم الأكل في المطعم"},
+{job:"كاشير",emoji:"💰",tools:"💰 🧾 🛒",clue:"بيحاسب الزباين في المحل"},
+{job:"بائع ملابس",emoji:"👕",tools:"👕 👗 👖",clue:"بيبيع الهدوم في المحل"},
+{job:"بائع أحذية",emoji:"👟",tools:"👟 👞 👠",clue:"بيبيع الشوزات"},
+{job:"بائع لعب",emoji:"🧸",tools:"🧸 🎲 🪀",clue:"بيبيع اللعب للأطفال"},
+{job:"بائع كتب",emoji:"📚",tools:"📚 📖 ✏️",clue:"بيبيع الكتب في المكتبة"},
+{job:"أمين مكتبة",emoji:"📚",tools:"📚 📖 🔖",clue:"بيرتب الكتب في المكتبة"},
+{job:"كاتب",emoji:"✍️",tools:"✍️ 📖 📚",clue:"بيكتب القصص والكتب"},
+{job:"شاعر",emoji:"📜",tools:"📜 ✍️ 🎤",clue:"بيكتب الشعر الجميل"},
+{job:"ممثل",emoji:"🎭",tools:"🎭 🎬 🎪",clue:"بيمثل في الأفلام"},
+{job:"مخرج",emoji:"🎬",tools:"🎬 📷 🎭",clue:"بيخرج الأفلام والمسرحيات"},
+{job:"مذيع",emoji:"🎙️",tools:"🎙️ 📺 📻",clue:"بيقدم البرامج في التليفزيون"},
+{job:"مراسل",emoji:"🎤",tools:"🎤 📷 📰",clue:"بينقل الأخبار من الشارع"},
+{job:"محاسب",emoji:"💰",tools:"💰 🧮 📊",clue:"بيحسب الفلوس والميزانية"},
+{job:"بنكير",emoji:"🏦",tools:"🏦 💰 💳",clue:"بيشتغل في البنك"},
+{job:"تاجر",emoji:"🛒",tools:"🛒 💰 📦",clue:"بيبيع ويشتري البضاعة"},
+{job:"ممرض",emoji:"👨‍⚕️",tools:"💉 🩹 🏥",clue:"بيساعد الدكتور والمريض"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;$('bigEmoji').textContent=it.emoji;$('tools').textContent=it.tools;$('clue').textContent=it.clue;$('feedback').textContent='اختار المهنة الصح 👆';let opts=shuffle([it.job,...shuffle(all.filter(x=>x.job!==it.job)).slice(0,3).map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
