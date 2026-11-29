@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#311B92"><title>Ahmed TV - حزر فزر العربيات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;touch-action:manipulation}
+html{height:100%;height:100vh;height:100dvh;height:100svh;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;background:#0D47A1;display:flex;flex-direction:column}
+.game{width:100%;max-width:520px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;background:linear-gradient(145deg,#00BCD4,#76FF03,#FF4081,#7C4DFF);border:3px solid #311B92;border-radius:20px;padding:5px 6px 6px;box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative}
+header{flex:0 0 64px;-webkit-flex-shrink:0;flex-shrink:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:6px;background:linear-gradient(135deg,#311B92,#00BCD4);border:2px solid #18FFFF;border-radius:14px;padding:4px 8px;height:64px;min-height:64px;max-height:64px;overflow:visible}
+.logo-img{width:64px;height:64px;min-width:64px;max-width:64px;border-radius:50%;border:3px solid #18FFFF;object-fit:cover;box-shadow:0 4px 10px rgba(0,0,0,.4);background:#FF9100;display:block}
+.head-txt{flex:1;-webkit-flex:1;text-align:center;line-height:1.1;overflow:hidden;min-width:0}
+.brand{font-size:20px;font-weight:900;color:#18FFFF;overflow:hidden;text-overflow:ellipsis}.names{font-size:13px;font-weight:900;color:#76FF03;overflow:hidden;text-overflow:ellipsis}.ahmed{font-size:13px;font-weight:900;color:#18FFFF}
+.soundbtn{border:2px solid #18FFFF;background:linear-gradient(180deg,#76FF03,#00B0FF);color:#311B92;border-radius:16px;padding:4px 6px;font-weight:900;font-family:inherit;cursor:pointer;font-size:10px;box-shadow:0 2px 0 #311B92;min-width:44px;-webkit-appearance:none;appearance:none}
+.panel{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;margin-top:4px;min-height:0}
+.hidden{display:none!important}
+.start-box{flex:1;-webkit-flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-box-align:center;-webkit-align-items:center;align-items:center;gap:12px;text-align:center;min-height:0}
+.start-box p{font-size:13px;line-height:1.8;font-weight:900;color:#311B92;background:#B3E5FC;padding:10px 14px;border-radius:16px;border:2px solid #311B92}
+.mainbtn{font-family:inherit;font-weight:900;border:3px solid #311B92;border-radius:26px;padding:16px;background:linear-gradient(135deg,#76FF03,#00B0FF,#651FFF);color:#18FFFF;cursor:pointer;font-size:19px;width:100%;box-shadow:0 6px 0 #311B92;-webkit-appearance:none;appearance:none}.mainbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #311B92}
+.score-bar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;gap:8px;margin-bottom:6px;flex:0 0 auto}
+.score-bar span{flex:1;-webkit-flex:1;text-align:center;background:#76FF03;border:3px solid #311B92;padding:7px 4px;border-radius:16px;font-weight:900;color:#311B92;font-size:13px;box-shadow:0 3px 0 #311B92}
+.score-bar span:last-child{background:#FF4081}
+.qbox{flex:1;background:linear-gradient(180deg,#18FFFF,#76FF03,#FF4081);border:3px solid #311B92;border-radius:20px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 4px 0 #311B92;min-height:0;overflow:hidden}
+.big-emoji{font-size:64px;line-height:1;background:#76FF03;border:3px solid #311B92;border-radius:28px;width:180px;height:100px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #311B92;flex:0 0 auto}
+.tools{font-size:34px;background:#FF4081;border:3px solid #311B92;padding:8px 14px;border-radius:16px;line-height:1.2;min-height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #311B92}
+.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:0 0 auto;background:linear-gradient(180deg,#00BCD4,#18FFFF);border:3px solid #311B92;border-radius:20px;padding:8px;box-shadow:0 4px 0 #311B92}
+.ans{font-family:inherit;font-size:17px;font-weight:900;color:#18FFFF;background:linear-gradient(135deg,#7C4DFF,#00BCD4);border:3px solid #311B92;border-radius:20px;padding:16px 6px;min-height:64px;cursor:pointer;box-shadow:0 5px 0 #311B92;-webkit-appearance:none;appearance:none}.ans:active{transform:translateY(3px);box-shadow:0 2px 0 #311B92}.ans.correct{background:linear-gradient(135deg,#00C853,#76FF03);color:#311B92}.ans.wrong{background:linear-gradient(135deg,#D50000,#FF1744)}
+.feedback{min-height:26px;margin-top:6px;font-weight:900;font-size:14px;text-align:center;color:#311B92;background:#FF4081;padding:5px 10px;border-radius:20px;border:2px solid #311B92;flex:0 0 auto}
+/* كمبيوتر وشاشة كبيرة */
+@media (min-width:768px){body{padding:12px}.game{max-width:560px;border-radius:24px}.brand{font-size:20px}.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}.ans{font-size:16px;padding:14px 6px}}
+/* موبايل صغير */
+@media (max-width:360px){header{height:64px;min-height:64px}.logo-img{width:64px;height:64px;min-width:64px;max-width:64px}.brand{font-size:20px}.names,.ahmed{font-size:12px}.big-emoji{font-size:64px;line-height:1;background:#76FF03;border:3px solid #311B92;border-radius:28px;width:180px;height:100px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #311B92;flex:0 0 auto}.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}.ans{font-size:13px;padding:10px 4px;min-height:46px}}
+/* شاشة قصيرة - التطبيق */
+@media (max-height:560px){header{height:64px;min-height:64px}.logo-img{width:64px;height:64px;min-width:64px;max-width:64px}.big-emoji{font-size:64px;line-height:1;background:#76FF03;border:3px solid #311B92;border-radius:28px;width:180px;height:100px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #311B92;flex:0 0 auto}.qbox{gap:4px}.clue{background:#76FF03;color:#311B92;font-size:16px;font-weight:900;padding:8px 10px;border-radius:14px;border:3px solid #311B92;line-height:1.4;max-width:96%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}.ans{min-height:42px;padding:8px 4px}}
+</style></head>
 
+<body><div class="game"><header><img src="../../logo.png" class="logo-img" alt="Ahmed TV"><div class="head-txt"><div class="brand">🕵️ حزر فزر العربيات</div><div class="names">أحمد عبدالعزيز • Ahmed Abdelaziz</div><div class="ahmed">Ahmed TV</div></div><button class="soundbtn" id="soundBtn">🔊<br>الصوت</button></header>
+<div class="panel" id="startPanel"><div class="start-box"><div class="big-title">🕵️ حزر فزر العربيات</div><p>شوف الأدوات<br>واختار الصح<br>100 وظيفة - مفتوحة</p><button class="mainbtn" id="startBtn">▶ ابدأ</button></div></div>
+<div class="panel hidden" id="playPanel"><div class="score-bar"><span id="qTxt">1 / 100</span><span>⭐ <b id="scoreTxt">0</b></span><span>✅ <b id="rightTxt">0</b></span></div><div class="qbox"><div class="big-emoji" id="bigEmoji">👨‍⚕️</div><div class="tools" id="brandMark" style="font-size:22px;font-weight:900;background:#311B92;color:#18FFFF;padding:6px 12px;border-radius:14px;border:3px solid #18FFFF;min-height:40px;display:flex;align-items:center;justify-content:center" ></div><div id="tools">🩺 💉 💊</div><div class="clue" id="clue">بيعالج الناس في المستشفى</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختار الصح 👆</div></div>
+<div class="panel hidden" id="endPanel"><div class="start-box"><div class="big-title" id="endTitle">خلصت! 🏆</div><p id="endText"></p><button class="mainbtn" id="againBtn">🔄 العب تاني</button></div></div>
+</div>
+<script>
+let soundOn=true;var _vc={};function voice(n){if(!soundOn)return;try{var a=_vc[n];if(!a){a=new Audio('../../sounds/'+n+'.mp3');a.preload='auto';_vc[n]=a;}a.currentTime=0;var p=a.play();if(p)p.catch(function(){});}catch(e){}}
+var _ahla=false;document.addEventListener('pointerdown',function(){if(!_ahla){_ahla=true;voice('ahla');}});
+let all=[
+{job:"تويوتا كورولا",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ياباني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"تويوتا كامري",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ياباني - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"تويوتا لاند كروزر",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"تويوتا هايلوكس",emoji:"🛻",tools:"🛻 بيك أب 🛻",clue:"ياباني - بيك أب - صندوق ورا - ديزل - قوية - دفع رباعي"},
+{job:"تويوتا ياريس",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ياباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"هيونداي النترا",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"كوري - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"هيونداي توسان",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"كوري - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"هيونداي أكسنت",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"كوري - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"هيونداي كريتا",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"كوري - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"هيونداي سوناتا",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"كوري - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"كيا سيراتو",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"كوري - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"كيا سبورتاج",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"كوري - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"كيا سورينتو",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"كوري - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"كيا بيكانتو",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"كوري - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"كيا أوبتيما",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"كوري - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"نيسان صني",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ياباني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"نيسان سنترا",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ياباني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"نيسان قشقاي",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"نيسان باترول",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"نيسان جوك",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"مرسيدس C200",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني فخم - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"مرسيدس E200",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني فخم - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"مرسيدس S500",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ألماني فخم - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"مرسيدس GLC",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني فخم - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"مرسيدس G-Class",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني فخم - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"بي ام دبليو 320",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني رياضي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"بي ام دبليو 520",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني رياضي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"بي ام دبليو X3",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني رياضي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"بي ام دبليو X5",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني رياضي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"بي ام دبليو M4",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ألماني رياضي - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"أودي A4",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني فخم - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"أودي A6",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني فخم - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"أودي Q5",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني فخم - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"أودي Q7",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني فخم - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"أودي TT",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ألماني فخم - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"فولكس جولف",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ألماني - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"فولكس باسات",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ألماني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"فولكس تيجوان",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"فولكس بولو",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ألماني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"فولكس أطلس",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ألماني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"هوندا سيفيك",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ياباني - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"هوندا أكورد",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ياباني - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"هوندا CR-V",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"هوندا سيتي",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ياباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"هوندا HR-V",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"مازدا مازدا 3",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ياباني - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"مازدا مازدا 6",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"ياباني - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"مازدا CX-5",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"مازدا CX-9",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"مازدا مازدا 2",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ياباني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"شيفروليه أوبترا",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"أمريكي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"شيفروليه كروز",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"أمريكي - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"شيفروليه كابتيفا",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"شيفروليه ماليبو",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"أمريكي - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"شيفروليه تاهو",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"فورد فيستا",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"أمريكي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"فورد فوكاس",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"أمريكي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"فورد اكسبلورر",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"فورد موستنج",emoji:"🏎️",tools:"🏎️ رياضية 🏎️",clue:"أمريكي - رياضية - 2 باب - سريعة قوي - أوتوماتيك - بنزين"},
+{job:"فورد F-150",emoji:"🛻",tools:"🛻 بيك أب 🛻",clue:"أمريكي - بيك أب - صندوق ورا - ديزل - قوية - دفع رباعي"},
+{job:"رينو لوجان",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"فرنساوي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"رينو داستر",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"فرنساوي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"رينو كادجار",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"فرنساوي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"رينو ميجان",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"فرنساوي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"رينو سانديرو",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"فرنساوي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"بيجو 208",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"فرنساوي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"بيجو 308",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"فرنساوي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"بيجو 3008",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"فرنساوي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"بيجو 5008",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"فرنساوي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"بيجو 301",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"فرنساوي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"فيات تيبو",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"إيطالي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"فيات 500",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"إيطالي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"فيات باندا",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"إيطالي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"فيات دوبلو",emoji:"🚐",tools:"🚐 عائلية كبيرة 🚐",clue:"إيطالي - عائلية كبيرة - 7 راكب - أوتوماتيك - بنزين"},
+{job:"فيات 500X",emoji:"🚐",tools:"🚐 عائلية كبيرة 🚐",clue:"إيطالي - عائلية كبيرة - 7 راكب - أوتوماتيك - بنزين"},
+{job:"سوزوكي سويفت",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ياباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سوزوكي بالينو",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ياباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سوزوكي فيتارا",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"سوزوكي ديزاير",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ياباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سوزوكي جيمني",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"ميتسوبيشي لانسر",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"ياباني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"ميتسوبيشي أوتلاندر",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"ميتسوبيشي باجيرو",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"ميتسوبيشي اكليبس",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"ياباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"ميتسوبيشي ميراج",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"ياباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سكودا أوكتافيا",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"تشيكي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"سكودا سوبيرب",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"تشيكي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"سكودا كودياك",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"تشيكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"سكودا فابيا",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"تشيكي - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سكودا كاميك",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"تشيكي - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"سيات ليون",emoji:"🚗",tools:"🚗 سيدان 🚗",clue:"إسباني - سيدان - 5 راكب - أوتوماتيك - بنزين - موفرة"},
+{job:"سيات أرونا",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"إسباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سيات أتيكا",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"إسباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"سيات إبيزا",emoji:"🚕",tools:"🚕 صغيرة 🚕",clue:"إسباني - صغيرة - 5 راكب - موفرة بنزين - أوتوماتيك"},
+{job:"سيات تاراكو",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"إسباني - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"جيب رينيجيد",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"جيب كومباس",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"جيب شيروكي",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"جيب رانجلر",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"},
+{job:"جيب جراند شيروكي",emoji:"🚙",tools:"🚙 عربية عالية 🚙",clue:"أمريكي - عربية عالية - 7 راكب - دفع رباعي - أوتوماتيك - بنزين"}
+];
+let order=[],idx=0,score=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.innerHTML=soundOn?'🔊<br>الصوت':'🔇<br>مطفي';};
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function startGame(){order=shuffle(all).slice(0,100);idx=0;score=0;correct=0;locked=false;$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('playPanel').classList.remove('hidden');voice('ebda');loadQ();}
+let brandLogos={"تويوتا": "Ⓣ تويوتا", "هيونداي": "🅷 هيونداي", "كيا": "Ⓚ كيا", "نيسان": "🅽 نيسان", "مرسيدس": "✪ مرسيدس", "بي ام دبليو": "🔵 بي ام", "أودي": "◎◎◎◎ أودي", "فولكس": "Ⓥ فولكس", "هوندا": "🏍️ هوندا", "مازدا": "Ⓜ مازدا", "شيفروليه": "✚ شيفروليه", "فورد": "Ⓕ فورد", "رينو": "◆ رينو", "بيجو": "🦁 بيجو", "فيات": "🇮🇹 فيات", "سوزوكي": "🛵 سوزوكي", "ميتسوبيشي": "🔶 ميتسوبيشي", "سكودا": "🦅 سكودا", "سيات": "🇪🇸 سيات", "جيب": "🟫 جيب"};
+function loadQ(){locked=false;let it=order[idx];$('qTxt').textContent=(idx+1)+' / 100';$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;let lvlEmoji = it.job.includes('ابتدائي') ? '🧒' : it.job.includes('اعدادي') ? '🧑' : it.job.includes('ثانوي') ? '👨‍🎓' : '⭐'; let palette=['#18FFFF','#76FF03','#FF4081','#00BCD4','#7C4DFF','#FF6D00','#00E5FF','#FFD740','#69F0AE','#FF80AB']; $('bigEmoji').textContent = it.emoji; $('bigEmoji').style.background = palette[idx % 10]; $('bigEmoji').style.fontSize = '44px';let brandName = Object.keys(brandLogos).find(b=>it.job.startsWith(b)) || it.job.split(' ')[0]; $('brandMark').textContent = 'علامة الماركة: ' + (brandLogos[brandName] || '🚗'); $('tools').textContent=it.tools; $('tools').style.background = palette[idx % 10];$('clue').textContent=it.clue;$('feedback').textContent='اختار الصح 👆';let words=it.job.split(' ');let similar=all.filter(x=>x.job!==it.job && (words.some(w=>w.length>2 && x.job.includes(w))));let others=all.filter(x=>x.job!==it.job && !similar.includes(x));let distract=shuffle(similar).slice(0,3);if(distract.length<3)distract=distract.concat(shuffle(others).slice(0,3-distract.length));let opts=shuffle([it.job,...distract.map(x=>x.job)]);let box=$('answers');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='ans';b.textContent=o;b.onclick=()=>choose(o,it);box.appendChild(b);});}
+function choose(o,it){if(locked)return;locked=true;let btns=[...$('answers').children];btns.forEach(b=>{b.disabled=true;if(b.textContent===it.job)b.classList.add('correct');else if(b.textContent===o)b.classList.add('wrong');});if(o===it.job){score+=10;correct++;voice('sah');$('feedback').textContent='✅ صح! أنا '+it.job;}else{voice('ghalat');$('feedback').textContent='❌ أنا '+it.job;}$('scoreTxt').textContent=score;$('rightTxt').textContent=correct;setTimeout(()=>{idx++;if(idx>=order.length){endGame();return;}loadQ();},900);}
+function endGame(){$('playPanel').classList.add('hidden');$('endPanel').classList.remove('hidden');$('endTitle').textContent=correct>=50?'بطل الحزر! 🏆':'حاول تاني! 💪';$('endText').textContent='حزرت '+correct+' صح من 100 - وجمعت '+score+' نقطة';voice(correct>=50?'kesebt':'khesert');}
+$('startBtn').onclick=startGame;$('againBtn').onclick=()=>{$('endPanel').classList.add('hidden');$('startPanel').classList.remove('hidden');};
+</script></body></html>
