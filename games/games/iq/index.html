@@ -1,1 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>لعبة الذكاء | Ahmed TV</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100vh; height: 100dvh; overflow: hidden; position: fixed; width: 100%; background: #38bdf8; }
+  body { font-family: Tahoma, Arial, sans-serif; background: #38bdf8; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; overflow: hidden; }
+  .header { background: #38bdf8; width: 100%; max-width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; padding-bottom: 5px; text-align:center;}
+  .logo-img { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; box-shadow: 0 0 15px rgba(255,255,255,0.6); background:#fff; }
+  .header-text { text-align: center; }
+  .header-text h1 { font-size: 16px; color: #fff; margin: 0;}
+  .header-text .names { font-size: 11px; color: #e0f2fe; font-weight: bold; margin-top: 2px;}
+  .header-text .names b { color: #fff; font-size: 13px;}
+  .progress-wrap { width: 100%; max-width: 500px; margin-bottom: 6px; }
+  .progress-text { text-align: center; font-size: 13px; font-weight: 900; color: #fff; margin-bottom: 3px; }
+  .progress-bar { width: 100%; height: 12px; background: #7dd3fc; border-radius: 20px; overflow: hidden; border: 1px solid #fff; }
+  .progress-fill { height: 100%; width: 0%; background: #fff; border-radius: 20px; transition: width 0.3s; }
+  #game-container { width: 100%; max-width: 500px; flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; background: #ffffff; border: 3px solid #38bdf8; border-radius: 14px; overflow: hidden; padding: 10px; gap: 8px; justify-content: center; }
+  .title-box { text-align: center; color: #0284c7; font-size: 20px; font-weight: 900; z-index: 1; }
+  .cat { text-align: center; color: #0284c7; font-size: 13px; font-weight: bold; z-index: 1; }
+  .question-box { background: #0284c7; border: 2px solid #0284c7; border-radius: 12px; padding: 12px 8px; text-align: center; font-size: 19px; font-weight: bold; color: #fff; z-index: 1; line-height: 1.7; min-height: 84px; display: flex; align-items: center; justify-content: center; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 1; }
+  .opt-btn { background: #fff; border: 2px solid #0ea5e9; border-radius: 12px; padding: 12px 6px; font-size: 16px; font-weight: bold; color: #0284c7; cursor: pointer; min-height: 52px; font-family: inherit; }
+  .opt-btn.correct { background: #22c55e; border-color: #16a34a; color:#fff; }
+  .opt-btn.wrong { background: #ef4444; border-color: #b91c1c; color:#fff; }
+  .skip-wrap { text-align:center; z-index:1; }
+  #skipBtn { background:#0284c7; color:#fff; border:2px solid #fff; border-radius:10px; padding:10px 20px; font-size:16px; font-weight:900; cursor:pointer; font-family: inherit; }
+  .feedback { text-align: center; font-size: 18px; font-weight: bold; height: 25px; z-index: 1; }
+  #overlay { position: absolute; inset: 0; background: #38bdf8; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 15px; gap: 10px; z-index: 10; border-radius: 10px; }
+  #overlay h2 { font-size: 24px; margin-bottom: 5px; color: #fff;}
+  #overlay p { line-height: 1.6; font-size: 14px; color: #e0f2fe; margin-bottom: 10px;}
+  .btn-start { background: #fff; color: #0284c7; border: none; padding: 12px 25px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; width: 80%; max-width: 200px; font-family: inherit; }
+  .footer { background: #38bdf8; font-size: 8px; color: #e0f2fe; text-align: center; flex-shrink: 0; margin-top: 1px;}
+  .footer a { color: #fff; text-decoration: none; font-weight:bold; }
+  @media (max-height: 720px) { .title-box { display: none; } .question-box { min-height: 70px; font-size: 17px; padding: 8px; } .opt-btn { min-height: 46px; padding: 8px 4px; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <img src="../../logo.png" alt="Ahmed TV Logo" class="logo-img">
+    <div class="header-text">
+        <h1>لعبة الذكاء</h1>
+        <div class="names">أحمد عبدالعزيز • <b>Ahmed TV</b></div>
+    </div>
+  </div>
+  <div style="display:none"><b id="score">0</b><b id="round">1</b><b id="best">0</b></div>
+  <div class="progress-wrap">
+    <div class="progress-text" id="progressText">السؤال 1 من 30</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div id="game-container">
+    <div class="title-box">🧠 لعبة الذكاء 🧠</div>
+    <div class="cat" id="cat"></div>
+    <div class="question-box" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="skip-wrap"><button id="skipBtn">⏭ تخطي السؤال</button></div>
+    <div id="overlay">
+      <h2>🧠 لعبة الذكاء 🧠</h2>
+      <p><b>Ahmed TV</b> - أسئلة ذكاء متنوعة!<br>أرقام وألغاز وأشكال وكلمات.<br>كل مرة بتلاقي أسئلة مختلفة.</p>
+      <button class="btn-start" id="startBtn">▶ ابدأ اللعب</button>
+    </div>
+  </div>
+  <div class="footer"><b>Ahmed TV</b> - <a href="../../index.html">⬅ كل ألعابي</a></div>
+<script>
+function playAhmedVoice(t){ try{ if(!t) return; var file=''; if(t.indexOf('صح')>=0) file='sah.mp3'; else if(t.indexOf('غلط')>=0) file='ghalat.mp3'; else if(t.indexOf('حاول')>=0) file='hawel.mp3'; else if(t.indexOf('كسبت')>=0) file='kesebt.mp3'; else if(t.indexOf('ابدأ')>=0) file='ebda.mp3'; if(!file) return; var a=new Audio('https://ahmed-tv.github.io/My-games/sounds/'+file); a.play().catch(function(){ var b=new Audio('../../sounds/'+file); b.play().catch(function(){}); }); }catch(e){} }
+function speak(t){ try{ playAhmedVoice(t); }catch(e){} }
 
+const ROUND_SIZE=30;
+const scoreEl=document.getElementById('score');
+const bestEl=document.getElementById('best');
+const optionsEl=document.getElementById('options');
+const feedbackEl=document.getElementById('feedback');
+const overlay=document.getElementById('overlay');
+let score=0, currentRound=0, isLocked=false, QUESTIONS=[], currentCorrect='';
+let best=0; try{ best=parseInt(localStorage.getItem('iqBest')||'0'); }catch(e){}
+bestEl.textContent=best;
+
+/* كل سؤال: [نص السؤال, الإجابة الصح, غلط1, غلط2, غلط3, النوع] */
+function O(a,b,c,d,kind){ return [kind==='n'?'إيه الرقم الغريب وسط دول؟':'إيه الكلمة الغريبة وسط دول؟',a,b,c,d,kind==='n'?'الرقم الغريب':'الكلمة الغريبة']; }
+const HAND=[
+ // سلاسل أرقام
+ ['كمّل السلسلة: 1، 1، 2، 3، 5، 8، ؟','13','11','12','14','أرقام'],
+ ['كمّل السلسلة: 1، 4، 9، 16، 25، ؟','36','30','35','49','أرقام'],
+ ['كمّل السلسلة: 3، 6، 12، 24، ؟','48','36','30','32','أرقام'],
+ ['كمّل السلسلة: 2، 3، 5، 7، 11، ؟','13','12','14','15','أرقام'],
+ ['كمّل السلسلة: 1، 8، 27، 64، ؟','125','100','121','216','أرقام'],
+ ['كمّل السلسلة: 1، 3، 6، 10، 15، ؟','21','18','20','25','أرقام'],
+ ['كمّل السلسلة: 2، 6، 12، 20، 30، ؟','42','36','40','48','أرقام'],
+ ['كمّل السلسلة: 81، 27، 9، 3، ؟','1','0','2','6','أرقام'],
+ ['كمّل السلسلة: 1، 2، 4، 7، 11، 16، ؟','22','20','21','23','أرقام'],
+ ['كمّل السلسلة: 2، 5، 10، 17، 26، ؟','37','35','36','38','أرقام'],
+ ['كمّل السلسلة: 1، 2، 6، 24، 120، ؟','720','600','240','360','أرقام'],
+ ['كمّل السلسلة: 100، 90، 80، 70، ؟','60','50','65','75','أرقام'],
+ // ألغاز ومنطق
+ ['لو 5 ماكينات بتعمل 5 قطع في 5 دقايق، 100 ماكينة هتعمل 100 قطعة في كام دقيقة؟','5 دقايق','100 دقيقة','20 دقيقة','1 دقيقة','لغز'],
+ ['في سباق جري، عدّيت اللي في المركز التاني. بقيت في المركز كام؟','التاني','الأول','التالت','الأخير','لغز'],
+ ['كام شهر في السنة فيهم 28 يوم؟','12 شهر','شهر واحد','شهرين','6 شهور','لغز'],
+ ['أحمد أطول من محمد، ومحمد أطول من علي. مين الأقصر؟','علي','أحمد','محمد','كلهم زي بعض','لغز'],
+ ['معاك عود كبريت، وشمعة، ولمبة غاز. تولع إيه الأول؟','عود الكبريت','الشمعة','لمبة الغاز','مفيش فرق','لغز'],
+ ['إيه اللي بتملكه وغيرك بيستخدمه أكتر منك؟','اسمك','موبايلك','فلوسك','عربيتك','لغز'],
+ ['إيه اللي كل ما تاخد منه يكبر؟','الحفرة','الجبل','الكوب','الفلوس','لغز'],
+ ['إيه اللي ليه عين واحدة ومش بيشوف؟','الإبرة','الدبوس','القلم','المفتاح','لغز'],
+ ['إيه اللي ليه أسنان ومش بيعض؟','المشط','الكرسي','الكتاب','الحذاء','لغز'],
+ ['إيه اللي بيمشي من غير رجلين وبيبكي من غير عينين؟','السحابة','الساعة','القطر','الريح','لغز'],
+ ['أبو علي عنده 3 أولاد: مصطفى ومحمود و...؟','علي','حسن','كريم','عمر','لغز'],
+ ['3 أشخاص بيسلموا على بعض، كل واحد مع التاني مرة واحدة. كام سلام حصل؟','3','2','6','9','لغز'],
+ ['5 أشخاص بيسلموا على بعض، كل واحد مع كل الباقي مرة واحدة. كام سلام حصل؟','10','5','15','20','لغز'],
+ ['أب عمره 40 سنة وابنه 10 سنين. بعد كام سنة يبقى عمر الأب ضعف عمر ابنه؟','20 سنة','10 سنين','15 سنة','30 سنة','لغز'],
+ ['كتاب وقلم بـ 11 جنيه، والكتاب أغلى من القلم بـ 10 جنيه. القلم بكام؟','نص جنيه','جنيه','جنيهين','10 جنيه','لغز'],
+ ['حوض بيتملي في 6 ساعات بحنفية واحدة. لو فتحنا حنفيتين زي بعض، هيتملي في؟','3 ساعات','2 ساعة','4 ساعات','12 ساعة','لغز'],
+ ['أحمد معاه ضعف فلوس محمد، ومجموع فلوسهم 90 جنيه. محمد معاه كام؟','30 جنيه','45 جنيه','60 جنيه','20 جنيه','لغز'],
+ ['ورقة اتطبقت نصين 3 مرات ورا بعض. كام طبقة بقت؟','8','6','9','16','لغز'],
+ // أيام
+ ['لو النهارده الأحد، بعد 10 أيام هيبقى يوم إيه؟','الأربعاء','الثلاثاء','الخميس','الاتنين','أيام'],
+ ['لو امبارح كان الخميس، بكرة يبقى يوم إيه؟','السبت','الجمعة','الأحد','الأربعاء','أيام'],
+ ['لو النهارده السبت، بعد 3 أيام هيبقى يوم إيه؟','الثلاثاء','الاتنين','الأربعاء','الأحد','أيام'],
+ // حساب سريع
+ ['2 + 2 × 2 = ؟','6','8','4','16','حساب'],
+ ['10 − 2 × 3 = ؟','4','24','8','6','حساب'],
+ ['ربع 80 + نص 20 = ؟','30','25','40','35','حساب'],
+ ['25% من 200 = ؟','50','25','40','75','حساب'],
+ // هندسة
+ ['مربع طول ضلعه 5 سم. محيطه كام؟','20 سم','10 سم','25 سم','15 سم','هندسة'],
+ ['كام ضلع في الشكل السداسي؟','6','5','7','8','هندسة'],
+ ['مثلث فيه زاويتين: 90° و60°. الزاوية التالتة كام؟','30°','40°','45°','90°','هندسة'],
+ ['مجموع زوايا الشكل الرباعي كام؟','360°','180°','270°','720°','هندسة'],
+ // الغريب
+ O('جزر','تفاح','موز','برتقال'),
+ O('حصان','أسد','نمر','فهد'),
+ O('مربع','أحمر','أزرق','أخضر'),
+ O('الإسكندرية','باريس','لندن','روما'),
+ O('ألمانيا','مصر','السعودية','العراق'),
+ O('ثلاجة','كتاب','قلم','كراسة'),
+ O('سمكة','طيارة','عربية','قطر'),
+ O('خفاش','نسر','عصفور','حمامة'),
+ O('خشب','ذهب','فضة','حديد'),
+ O('جرجير','كفتة','فراخ','سمك'),
+ O('حجر','ماء','لبن','عصير'),
+ O('9','2','4','6','n'),
+ O('16','3','9','12','n'),
+ O('21','11','13','17','n'),
+ // علاقات
+ ['عين : نظر = ودن : ؟','سمع','شم','ذوق','لمس','علاقات'],
+ ['طيارة : سما = سفينة : ؟','بحر','أرض','صحرا','جبل','علاقات'],
+ ['كتاب : قراية = قلم : ؟','كتابة','رسم','مسح','شطب','علاقات'],
+ ['نهار : شمس = ليل : ؟','قمر','نجمة','سحابة','ريح','علاقات'],
+ ['طالب : مدرسة = مريض : ؟','مستشفى','سوق','نادي','مطعم','علاقات'],
+ ['يد : قفاز = رجل : ؟','جزمة','قبعة','نضارة','حزام','علاقات'],
+ ['بارد : ساخن = طويل : ؟','قصير','عريض','كبير','ضيق','علاقات'],
+ ['بقرة : عجل = حصان : ؟','مُهر','جدي','خروف','حمل','علاقات'],
+ ['5 : 25 = 6 : ؟','36','30','12','11','علاقات'],
+ ['2 : 8 = 3 : ؟','27','9','12','18','علاقات'],
+ // أشكال
+ ['كمّل النمط: 🔴 🔵 🔴 🔵 🔴 ؟','🔵','🔴','🟢','🟡','أشكال'],
+ ['كمّل النمط: ⭐ ⭐ 🌙 ⭐ ⭐ 🌙 ⭐ ⭐ ؟','🌙','⭐','☀️','🌟','أشكال'],
+ ['كمّل النمط: 🍎 🍌 🍇 🍎 🍌 ؟','🍇','🍎','🍌','🍓','أشكال'],
+ ['كمّل النمط: 🔺 🔺 🔷 🔺 🔺 🔷 🔺 ؟','🔺','🔷','🔵','⭐','أشكال'],
+ ['كمّل النمط: 🐱 🐶 🐶 🐱 🐶 🐶 🐱 ؟','🐶','🐱','🐭','🐰','أشكال'],
+ ['كمّل النمط: ⬆️ ➡️ ⬇️ ⬅️ ⬆️ ➡️ ؟','⬇️','⬆️','⬅️','➡️','أشكال']
+];
+
+/* أسئلة أرقام بتتولد جديدة كل مرة */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function numQ(terms,ans,step){
+  const cand=[ans+1,ans-1,ans+2,ans-2,ans+step,ans-step,ans+3,ans-3,ans+10];
+  const seen=new Set([ans]); const w=[];
+  shuffle(cand).forEach(x=>{ if(x>0 && !seen.has(x) && w.length<3){ seen.add(x); w.push(x); } });
+  return ['كمّل السلسلة: '+terms.join('، ')+'، ؟',String(ans),String(w[0]),String(w[1]),String(w[2]),'أرقام'];
+}
+function genNum(){
+  const t=ri(0,4);
+  if(t===0){ const s=ri(1,20), d=ri(2,9); const a=[0,1,2,3,4].map(i=>s+i*d); return numQ(a,s+5*d,d); }
+  if(t===1){ const s=ri(1,5), r=ri(2,3); const a=[0,1,2,3].map(i=>s*Math.pow(r,i)); return numQ(a,s*Math.pow(r,4),r); }
+  if(t===2){ const s=ri(1,10), x=ri(1,6), y=ri(2,8); const a=[s,s+x,s+x+y,s+2*x+y,s+2*x+2*y]; return numQ(a,s+3*x+2*y,x); }
+  if(t===3){ const k=ri(0,5), n0=ri(1,4); const a=[0,1,2,3,4].map(i=>(n0+i)*(n0+i)+k); const n=n0+5; return numQ(a,n*n+k,2*n); }
+  const s=ri(1,10), d=ri(1,3); const a=[s]; let cur=s;
+  for(let i=0;i<4;i++){ cur+=d+i; a.push(cur); }
+  return numQ(a,cur+d+4,d+4);
+}
+function buildPool(){
+  const pool=HAND.slice(); const seen=new Set(); let guard=0;
+  while(seen.size<40 && guard++<500){ const q=genNum(); if(!seen.has(q[0])){ seen.add(q[0]); pool.push(q); } }
+  return pool;
+}
+
+function renderQuestion(){
+  isLocked=false;
+  const q=QUESTIONS[currentRound];
+  document.getElementById('round').textContent=currentRound+1;
+  document.getElementById('progressText').textContent='السؤال '+(currentRound+1)+' من '+QUESTIONS.length+' • النقاط: '+score;
+  document.getElementById('progressFill').style.width=((currentRound+1)/QUESTIONS.length*100)+'%';
+  document.getElementById('cat').textContent=q[5];
+  document.getElementById('question').textContent=q[0];
+  feedbackEl.textContent='';
+  optionsEl.innerHTML='';
+  currentCorrect=q[1];
+  shuffle([q[1],q[2],q[3],q[4]]).forEach(text=>{
+    const btn=document.createElement('button'); btn.className='opt-btn'; btn.textContent=text;
+    btn.onclick=()=>checkAnswer(text,btn); optionsEl.appendChild(btn);
+  });
+}
+function nextQ(delay){ setTimeout(()=>{ currentRound++; if(currentRound<QUESTIONS.length) renderQuestion(); else endGame(); },delay); }
+function checkAnswer(text,btn){
+  if(isLocked) return; isLocked=true;
+  if(text===currentCorrect){ btn.classList.add('correct'); score+=10; scoreEl.textContent=score; feedbackEl.textContent='✅ صح! برافو'; feedbackEl.style.color='#0284c7'; speak('صح'); }
+  else{
+    btn.classList.add('wrong');
+    optionsEl.querySelectorAll('.opt-btn').forEach(b=>{ if(b.textContent===currentCorrect) b.classList.add('correct'); });
+    feedbackEl.textContent='❌ الإجابة: '+currentCorrect; feedbackEl.style.color='#ef4444'; speak('غلط');
+  }
+  nextQ(1500);
+}
+function skipQuestion(){
+  if(isLocked) return; isLocked=true;
+  feedbackEl.textContent='⏭ الإجابة: '+currentCorrect; feedbackEl.style.color='#0284c7';
+  speak('حاول'); nextQ(1000);
+}
+document.getElementById('skipBtn').onclick=skipQuestion;
+function endGame(){
+  if(score>best){ best=score; try{ localStorage.setItem('iqBest',best); }catch(e){} bestEl.textContent=best; }
+  overlay.style.display='flex';
+  const total=QUESTIONS.length*10;
+  const msg=score>=total*0.8?'انت عبقري!':score>=total*0.5?'مستواك حلو!':'جرّب تاني وهتتحسن!';
+  overlay.innerHTML='<div style="font-size:50px">🧠</div><h2>خلصت الأسئلة!</h2><p>جمعت <b style="color:#fff;font-size:22px">'+score+' من '+total+'</b><br>أعلى نتيجة: '+best+'<br>أحمد TV بيقولك: '+msg+'</p><button class="btn-start" id="againBtn">🔄 العب تاني</button>';
+  document.getElementById('againBtn').onclick=startGame;
+  speak('كسبت');
+}
+function startGame(){
+  overlay.style.display='none'; score=0; currentRound=0; scoreEl.textContent=0;
+  QUESTIONS=shuffle(buildPool()).slice(0,ROUND_SIZE);
+  renderQuestion(); speak('ابدأ');
+}
+document.getElementById('startBtn').onclick=startGame;
+</script>
+</body>
+</html>
