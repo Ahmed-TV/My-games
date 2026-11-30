@@ -6,24 +6,24 @@
 <title>Ahmed TV - عجلة السفر</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{overflow-y:auto;overflow-x:hidden}
+html,body{overflow:hidden!important;height:100%!important;height:100dvh!important;height:100svh!important;max-height:100dvh!important;max-height:100svh!important;position:fixed!important;width:100%}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:radial-gradient(circle at center,#1a1a2e 0%,#000 100%);color:#fff;display:flex;justify-content:center;align-items:flex-start}
-.page{width:100%;padding:10px;display:flex;justify-content:center}
-#travel-game{width:100%;max-width:450px;background:linear-gradient(145deg,#0a0a0a,#111);border:2px solid #333;border-radius:20px;padding:10px;display:flex;flex-direction:column;box-shadow:0 0 30px rgba(0,0,0,0.8)}
-.header-area{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin-bottom:5px;flex-shrink:0;text-align:center}
-.logo-img{width:88px;height:88px;border-radius:50%;border:4px solid #e94560;object-fit:cover;background:#000;box-shadow:0 0 15px rgba(233,69,96,0.5)}
-.title-text h2{font-size:22px;color:#fff;margin:0;text-shadow:0 0 10px rgba(255,255,255,0.3)}
-.title-text p{font-size:22px;color:#e94560;margin:2px 0 0 0;font-weight:900}
-.title-text small{display:block;font-size:16px;color:#00e5ff;font-weight:900;margin-top:2px}
-.sub-desc{font-size:14px;color:#a0a0b0;text-align:center;margin-bottom:10px;flex-shrink:0}
-.wheel-wrap{position:relative;width:100%;display:flex;justify-content:center;align-items:center;margin-bottom:10px;flex-shrink:0}
-canvas{width:100%;max-width:360px;height:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 0 20px rgba(0,229,255,0.2))}
+.page{width:100%;height:100dvh;height:100svh;padding:4px 8px;display:flex;justify-content:center;overflow:hidden}
+#travel-game{width:100%;max-width:450px;height:100%;height:100dvh;height:100svh;max-height:100dvh;max-height:100svh;background:linear-gradient(145deg,#0a0a0a,#111);border:2px solid #333;border-radius:20px;padding:5px 8px;display:flex;flex-direction:column;box-shadow:0 0 30px rgba(0,0,0,0.8);overflow:hidden}
+.header-area{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-bottom:2px;flex:0 0 auto;flex-shrink:0;text-align:center}
+.logo-img{width:64px;height:64px;min-width:64px;min-height:64px;max-width:64px;max-height:64px;border-radius:50%;border:4px solid #e94560;object-fit:cover;background:#000;box-shadow:0 0 15px rgba(233,69,96,0.5)}
+.title-text h2{font-size:20px;color:#fff;margin:0;text-shadow:0 0 10px rgba(255,255,255,0.3)}
+.title-text p{font-size:18px;color:#e94560;margin:2px 0 0 0;font-weight:900}
+.title-text small{display:block;font-size:13px;color:#00e5ff;font-weight:900;margin-top:2px}
+.sub-desc{font-size:12px;color:#a0a0b0;text-align:center;margin-bottom:4px;flex-shrink:0}
+.wheel-wrap{position:relative;width:100%;flex:1;min-height:0;display:flex;justify-content:center;align-items:center;margin-bottom:4px;flex-shrink:0}
+canvas{width:auto;height:100%;max-height:100%;max-width:360px;height:auto;aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 0 20px rgba(0,229,255,0.2))}
 .pointer{position:absolute;top:-5px;left:50%;transform:translateX(-50%);border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #e94560;filter:drop-shadow(0 0 10px #e94560);z-index:2}
 .controls{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:100%;padding-bottom:4px}
 button{background:linear-gradient(135deg,#e94560,#c73650);color:#fff;border:2px solid #fff;border-radius:25px;padding:12px 20px;font-size:18px;font-weight:900;cursor:pointer;width:85%;max-width:300px;box-shadow:0 0 20px rgba(233,69,96,0.4);font-family:inherit}
 button:active{transform:scale(0.95)}
 button:disabled{opacity:0.6}
-#travel-result{min-height:35px;padding:8px 5px;color:#00e5ff;font-size:18px;font-weight:bold;text-align:center;text-shadow:0 0 10px rgba(0,229,255,0.5)}
+#travel-result{min-height:28px;padding:4px 5px;color:#00e5ff;font-size:16px;font-weight:bold;text-align:center;text-shadow:0 0 10px rgba(0,229,255,0.5)}
 </style>
 </head>
 <body>
@@ -31,7 +31,7 @@ button:disabled{opacity:0.6}
 <div id="travel-game" dir="rtl">
 <div class="header-area">
 <img src="../../logo.png" alt="Ahmed TV" class="logo-img">
-<div class="title-text"><h2>عجلة السفر</h2><p>أحمد عبدالعزيز</p><small>Ahmed TV</small></div>
+<div class="title-text"><h2>عجلة السفر</h2><p>أحمد عبدالعزيز</p><small>Ahmed TV</small></div><button id="soundBtn" style="margin-top:6px;font-family:inherit;font-weight:900;border:2px solid #e94560;border-radius:20px;padding:6px 18px;background:#fff;color:#e94560;cursor:pointer;font-size:12px">🔊 الصوت: شغال</button>
 </div>
 <div class="sub-desc">يا ترى هتسافر في المستقبل لأنهي دولة؟</div>
 <div class="wheel-wrap"><div class="pointer"></div><canvas id="travel-wheel" width="700" height="700"></canvas></div>
@@ -39,12 +39,21 @@ button:disabled{opacity:0.6}
 </div>
 </div>
 <script>
+
+let soundOn=true;
+let _ahmedAudio=null;
+function getAhmedAudio(){ if(!_ahmedAudio){ _ahmedAudio=new Audio(); _ahmedAudio.preload='auto'; } return _ahmedAudio; }
+function playAhmedVoice(name){ try{ if(!soundOn) return; var a=getAhmedAudio(); try{a.pause();}catch(e){} a.src='../../sounds/'+name+'.mp3'; a.currentTime=0; a.volume=1; var pr=a.play(); if(pr) pr.catch(function(){}); }catch(e){} }
+document.addEventListener('click',function(){ try{ var a=getAhmedAudio(); a.volume=0.01; var pr=a.play(); if(pr) pr.then(function(){ a.pause(); a.volume=1; }).catch(function(){}); }catch(e){} },{once:true});
+
 (function(){
 const root=document.getElementById("travel-game");
 const canvas=root.querySelector("#travel-wheel");
 const ctx=canvas.getContext("2d");
 const button=root.querySelector("#travel-spin");
 const result=root.querySelector("#travel-result");
+const soundBtn=document.getElementById("soundBtn");
+if(soundBtn){ soundBtn.onclick=function(){ soundOn=!soundOn; this.textContent=soundOn?"🔊 الصوت: شغال":"🔇 الصوت: مقفول"; if(soundOn) playAhmedVoice("sah"); }; }
 const countries=[["🇪🇬","مصر"],["🇸🇦","السعودية"],["🇦🇪","الإمارات"],["🇶🇦","قطر"],["🇲🇦","المغرب"],["🇹🇳","تونس"],["🇹🇷","تركيا"],["🇬🇷","اليونان"],["🇫🇷","فرنسا"],["🇮🇹","إيطاليا"],["🇪🇸","إسبانيا"],["🇬🇧","بريطانيا"],["🇩🇪","ألمانيا"],["🇨🇭","سويسرا"],["🇳🇱","هولندا"],["🇯🇵","اليابان"],["🇨🇳","الصين"],["🇰🇷","كوريا الجنوبية"],["🇹🇭","تايلاند"],["🇮🇩","إندونيسيا"],["🇲🇾","ماليزيا"],["🇮🇳","الهند"],["🇺🇸","أمريكا"],["🇨🇦","كندا"],["🇧🇷","البرازيل"],["🇦🇷","الأرجنتين"],["🇲🇽","المكسيك"],["🇦🇺","أستراليا"],["🇳🇿","نيوزيلندا"],["🇿🇦","جنوب أفريقيا"],["🇰🇪","كينيا"],["🇸🇬","سنغافورة"]];
 const colors=["#e53935","#8e24aa","#3949ab","#00897b","#f9a825","#ef6c00","#00838f","#6d4c41"];
 const center=350,radius=330;
@@ -64,7 +73,7 @@ ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold 24px Arial";ctx.fillT
 }
 draw();
 button.onclick=function(){
-if(spinning)return;spinning=true;button.disabled=true;result.textContent="العجلة بتلف حول العالم...";
+if(spinning)return;spinning=true;button.disabled=true;result.textContent="العجلة بتلف حول العالم...";playAhmedVoice("ebda");
 const start=rotation;const target=start+Math.PI*2*(6+Math.random()*4);const startTime=performance.now();
 function animate(now){
 const progress=Math.min((now-startTime)/5000,1);const eased=1-Math.pow(1-progress,4);
@@ -72,7 +81,7 @@ rotation=start+(target-start)*eased;draw();
 if(progress<1){requestAnimationFrame(animate);}else{
 const angle=((rotation%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
 const index=Math.floor(((Math.PI*2-angle)%(Math.PI*2))/slice);
-result.textContent="وجهتك: "+countries[index][0]+" "+countries[index][1];
+result.textContent="وجهتك: "+countries[index][0]+" "+countries[index][1];playAhmedVoice("kesebt");
 spinning=false;button.disabled=false;
 }
 }
