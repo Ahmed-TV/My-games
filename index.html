@@ -1178,6 +1178,25 @@ document.addEventListener('selectstart',function(e){e.preventDefault();return fa
   /* قلل المسافة الخضرا بين البانر وأول كارت */
   main, .games, .container, .grid { margin-top: 4px !important; padding-top: 0 !important; }
 </style>
+   <script>
+// ترحيب أحمد - مرة واحدة - من غير زرار - آمن لجوجل
+let _ahmedWelcomed = false;
+function playAhmedWelcome(){
+  if(_ahmedWelcomed) return;
+  _ahmedWelcomed = true;
+  try{
+    var a = new Audio('sounds/ahla.mp3');
+    a.volume = 1;
+    a.play().catch(function(){});
+  }catch(e){}
+}
+// حاول على طول
+try{ playAhmedWelcome(); }catch(e){}
+// لو كروم منع - أول لمسة / سكرول تشغله
+['click','touchstart','scroll','mousemove'].forEach(function(ev){
+  document.addEventListener(ev, playAhmedWelcome, {once:true, passive:true});
+});
+   </script>
 
 
 </body>
