@@ -1,1 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>لعبة أحمد بطل خارق - Ahmed TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{background:#0B1D51;display:flex;justify-content:center;font-family:Arial;overflow:hidden;height:100dvh;height:100svh;height:100vh}
+.game{width:100%;max-width:520px;height:100dvh;height:100svh;height:100vh;max-height:100dvh;background:linear-gradient(180deg,#0B1D51,#1A237E,#FF6F00);border:3px solid #FFD700;border-radius:20px;padding:6px;display:flex;flex-direction:column;overflow:hidden}
+header{flex:0 0 58px;display:flex;align-items:center;gap:6px;background:#000;border:2px solid #FFD700;border-radius:14px;padding:4px 8px}
+.logo{width:52px;height:52px;border-radius:50%;border:3px solid #FFD700;object-fit:cover}
+.head-txt{flex:1;text-align:center}.brand{font-size:19px;font-weight:900;color:#FFD700}.names{font-size:12px;font-weight:900;color:#fff}
+.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0;margin-top:4px}
+.hidden{display:none!important}
+.title{font-size:28px;font-weight:900;color:#FFD700;text-align:center;text-shadow:0 3px 0 #000;margin-top:8px}
+.sub{font-size:16px;font-weight:900;color:#fff;text-align:center;background:#222;border:2px solid #00E5FF;border-radius:10px;padding:8px;margin:6px}
+.bigbtn{margin:12px auto;background:#FF0000;color:#fff;border:3px solid #FFD700;border-radius:16px;padding:16px 30px;font-size:22px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #000}
+.score{font-size:16px;font-weight:900;text-align:center;color:#FFD700;background:#000;border:2px solid #FFD700;border-radius:10px;padding:6px}
+.sky{flex:1;position:relative;background:linear-gradient(180deg,#1A237E,#3949AB);border:2px solid #FFD700;border-radius:14px;margin:6px 0;overflow:hidden}
+.hero{position:absolute;left:50%;top:18px;transform:translateX(-50%);text-align:center;transition:left .4s,top .6s;z-index:3}
+.hero img{width:78px;height:78px;border-radius:50%;border:3px solid #FFD700;box-shadow:0 0 18px #FFD700;animation:fly 1s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero .cape{font-size:14px;font-weight:900;color:#FFD700;background:#FF0000;border-radius:8px;padding:2px 6px}
+.person{position:absolute;width:78px;text-align:center;background:#fff;border:2px solid #000;border-radius:12px;padding:4px;cursor:pointer;font-size:26px}
+.person .lbl{font-size:11px;font-weight:900}
+.monster{position:absolute;width:58px;text-align:center;font-size:38px;transition:left .5s,top .5s}
+.msg{font-size:17px;font-weight:900;text-align:center;background:#000;color:#00FF00;border:2px solid #00FF00;border-radius:8px;padding:8px;min-height:42px}
+.btns{direction:ltr;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px;background:linear-gradient(145deg,#1A237E,#0B1D51);border:2px solid #FFD700;border-radius:22px;max-width:260px;margin:6px auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}.btns button{width:72px;height:72px;border-radius:20px;font-size:15px;font-weight:900;border:2px solid rgba(255,255,255,.9);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;box-shadow:0 5px 0 rgba(0,0,0,.4),0 0 12px rgba(255,255,255,.2);transition:transform .1s}.btns button:active{transform:scale(.95)}.btns .up{grid-column:2;grid-row:1;background:linear-gradient(145deg,#00E5FF,#0288D1)}.btns .left{grid-column:1;grid-row:2;background:linear-gradient(145deg,#FF4081,#C2185B)}.btns .center{grid-column:2;grid-row:2;background:#111;border:2px solid #FFD700;border-radius:20px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#FFD700}.btns .right{grid-column:3;grid-row:2;background:linear-gradient(145deg,#76FF03,#2E7D32)}.btns .down{grid-column:2;grid-row:3;background:linear-gradient(145deg,#FFD700,#FF6F00);color:#000}
+.btns button{padding:15px 4px;font-size:18px;font-weight:900;border:3px solid #fff;border-radius:14px;color:#fff;cursor:pointer}
+.b1{background:#4CAF50}.b2{background:#FF5722}
+</style></head>
+<body><div class="game">
+<header><img class="logo" src="https://ahmed-tv.github.io/My-games/logo.png"><div class="head-txt"><div class="brand">بنك الالعاب</div><div class="names">أحمد عبد العزيز • Ahmed TV</div></div></header>
+<div id="startPanel" class="panel"><div class="title">🦸 أحمد بطل خارق 🦸</div><div class="sub">أحمد بطل خارق - انقذ الناس قبل الوحش!</div><div style="text-align:center"><img src="https://ahmed-tv.github.io/My-games/logo.png" style="width:100px;height:100px;border-radius:50%;border:4px solid #FFD700;box-shadow:0 0 20px #FFD700"><div style="font-size:50px">🦸 👹 👨‍👩‍👧</div></div><button class="bigbtn" onclick="startGame()">▶ ابدأ الانقاذ</button></div>
+<div id="playPanel" class="panel hidden">
+<div class="score">النقاط <span id="score">0</span> | انقذت <span id="saved">0</span> | الجولة <span id="round">الأولى</span> | فوز <span id="wins">0</span> - خسارة <span id="losses">0</span></div>
+<div class="sky" id="sky"><div class="hero" id="hero" style="top:10%"><img src="https://ahmed-tv.github.io/My-games/logo.png"><div class="cape">🦸 بطل خارق</div></div></div>
+<div class="msg" id="msg">دوس على الناس عشان تنقذهم!</div>
+<div class="btns"><button class="up" onclick="moveUp()"><span style="font-size:22px">⬆</span><span>اطلع</span></button><button class="left" onclick="moveHero(0)"><span style="font-size:22px">⬅</span><span>شمال</span></button><div class="center">➕</div><button class="right" onclick="moveHero(1)"><span style="font-size:22px">➡</span><span>يمين</span></button><button class="down" onclick="moveDown()"><span style="font-size:22px">⬇</span><span>انزل</span></button></div>
+</div>
+<div id="endPanel" class="panel hidden"><div class="title" id="endTitle">كسبت!</div><div class="sub" id="endText"></div><button class="bigbtn" onclick="startGame()">▶ العب تاني</button></div>
+</div>
+<script>
+let score=0,saved=0,round=1,wins=0,losses=0,over=false,timer=null,spawnTimer=null,heroX=50,people=[];
+function play(f){try{let a=new Audio('../../sounds/'+f);a.play().catch(()=>{});}catch(e){}}
+function playRound(n){try{let a=new Audio('../../sounds/gola'+n+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function roundName(n){return n==1?'الأولى':n==2?'الثانية':'الثالثة';}
+function say(t){document.getElementById('msg').textContent=t;}
+function update(){document.getElementById('score').textContent=score;document.getElementById('saved').textContent=saved;document.getElementById('round').textContent=roundName(round);document.getElementById('wins').textContent=wins;document.getElementById('losses').textContent=losses;}
+function startGame(){score=0;saved=0;round=1;wins=0;losses=0;over=false;heroX=50;people=[];document.getElementById('startPanel').classList.add('hidden');document.getElementById('endPanel').classList.add('hidden');document.getElementById('playPanel').classList.remove('hidden');document.getElementById('sky').innerHTML='<div class="hero" id="hero" style="top:10%"><img src="https://ahmed-tv.github.io/My-games/logo.png"><div class="cape">🦸 بطل خارق</div></div>';update();say('الجولة الأولى - انقذ الناس!');play('ahla.mp3');setTimeout(()=>{play('ebda.mp3');setTimeout(()=>playRound(1),900);},900);if(timer)clearInterval(timer);if(spawnTimer)clearInterval(spawnTimer);spawnTimer=setInterval(spawnPerson,2200);timer=setInterval(moveMonsters,1400);}
+function moveUp(){if(over)return;let h=document.getElementById('hero');if(h){let cur=parseFloat(h.style.top)||18;let nt=cur-18;if(nt<5)nt=5;h.style.top=nt+'%';}say('أحمد طالع فوق!');}
+function moveDown(){if(over)return;let h=document.getElementById('hero');if(h){let cur=parseFloat(h.style.top)||18;let nt=cur+18;if(nt>55)nt=55;h.style.top=nt+'%';}say('أحمد نازل ينقذ!');}
+function moveHero(dir){if(over)return;heroX+=dir==0?-12:12;if(heroX<8)heroX=8;if(heroX>88)heroX=88;let h=document.getElementById('hero');if(h)h.style.left=heroX+'%';}
+function spawnPerson(){if(over)return;let sky=document.getElementById('sky');let x=10+Math.random()*70;let p=document.createElement('div');p.className='person';p.style.left=x+'%';p.style.top=(35+Math.random()*20)+'%';p.innerHTML='🧒<div class="lbl">انقذني!</div>';p.onclick=()=>savePerson(p);sky.appendChild(p);let m=document.createElement('div');m.className='monster';m.style.left=x+'%';m.style.top='8%';m.textContent='👹';sky.appendChild(m);let id={p,m,steps:0};people.push(id);setTimeout(()=>{if(!over&&document.body.contains(p)){p.remove();m.remove();people=people.filter(o=>o!==id);say('الوحش وصل! حاول تاني');play('ghalat.mp3');}},6000);}
+function savePerson(p){if(over)return;let idx=people.findIndex(o=>o.p===p);if(idx>=0){let o=people[idx];let h=document.getElementById('hero');if(h){h.style.left=p.style.left;h.style.top=p.style.top;let savedEl=p;setTimeout(()=>{if(h){h.style.top='5%';h.style.left='50%';}},600);}o.m.remove();p.remove();people.splice(idx,1);saved++;score+=10;say('🦸 أحمد انقذ! +10');play('sah.mp3');update();checkEnd();}}
+function moveMonsters(){if(over)return;let h=document.getElementById('hero');if(!h)return;let hx=parseFloat(h.style.left)||50;let hy=parseFloat(h.style.top)||10;people.slice().forEach(o=>{let top=parseFloat(o.m.style.top)||8;o.m.style.top=(top+8)+'%';let px=parseFloat(o.p.style.left)||50;let py=parseFloat(o.p.style.top)||40;if(Math.abs(hx-px)<12&&Math.abs(hy-py)<18){savePerson(o.p);}});}
 
+function checkEnd(){if(saved>=6){wins++;if(wins>=2){over=true;clearInterval(timer);clearInterval(spawnTimer);document.getElementById('playPanel').classList.add('hidden');document.getElementById('endPanel').classList.remove('hidden');document.getElementById('endTitle').textContent='كسبت الماتش! 🏆 - انقذت الناس!';document.getElementById('endText').textContent='أحمد البطل انقذ '+saved+' - النتيجة '+wins+' - '+losses;play('kesebt.mp3');return;}if(round<3){let old=round;round++;saved=0;score+=20;say('كسبت الجولة '+roundName(old)+'!');play('kesebt.mp3');setTimeout(()=>{say('الجولة '+roundName(round)+' - انقذ الناس!');playRound(round);update();},1200);update();return;}}}
+</script></body></html>
