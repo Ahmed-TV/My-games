@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#311B92"><title>لعبة الملاكمة - أحمد عبد العزيز - Ahmed Abdelaziz - Ahmed TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none!important;}
+html,body{height:100%;height:100dvh}
+body{background:#0D47A1;display:flex;justify-content:center;align-items:center;font-family:Arial,sans-serif;overflow:hidden}
+.game{width:100%;max-width:520px;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(145deg,#00BCD4,#76FF03,#FF4081,#7C4DFF);border:3px solid #311B92;border-radius:20px;padding:6px;overflow:hidden}
+header{flex:0 0 86px;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#311B92,#00BCD4);border:2px solid #18FFFF;border-radius:14px;padding:4px 8px}
+.logo-img{width:82px;background:#FF9100;color:#fff;font-weight:900;height:82px;min-width:82px;border-radius:50%;border:3px solid #18FFFF;object-fit:cover;background:#FF9100}
+.head-txt{flex:1;text-align:center;line-height:1.1}
+.brand{font-size:20px;font-weight:900;color:#18FFFF}.names{font-size:13px;font-weight:900;color:#76FF03}.ahmed{font-size:13px;font-weight:900;color:#18FFFF}
+.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;margin-top:4px;gap:4px}
+.hidden{display:none!important}
+.title{font-size:34px;font-weight:900;color:#fff;text-align:center;text-shadow:0 3px 0 #311B92;margin-top:6px}
+.sub{font-size:16px;font-weight:900;color:#FFD740;text-align:center}
+.arena{flex:1;min-height:0;background:linear-gradient(180deg,#311B92,#0D47A1);border:2px solid #18FFFF;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6px}
+.ring{flex:1;min-height:0;display:flex;flex-direction:row;direction:ltr;align-items:flex-end;justify-content:space-between;padding:0 6px 4px;position:relative}
+.ring:before{content:"";position:absolute;left:10px;right:10px;bottom:0;height:6px;background:#FFD740;border-radius:10px}
+.fighter{width:42%;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+.fighter-row{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;white-space:nowrap;line-height:1}
+.fighter-row span{font-size:72px;line-height:1;display:inline-block}
+.fighter-row .glove{font-size:56px}
+.fname{font-size:13px;font-weight:900;color:#fff;border-radius:10px;padding:3px 8px}
+.bounce{animation:bounce .7s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.hitL{animation:hitL .3s} .hitR{animation:hitR .3s}
+@keyframes hitL{0%{transform:translateX(0)}50%{transform:translateX(22px) scale(1.08)}100%{transform:translateX(0)}}
+@keyframes hitR{0%{transform:translateX(0)}50%{transform:translateX(-22px) scale(1.08)}100%{transform:translateX(0)}}
+.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.health{height:14px;background:#311B92;border:2px solid #fff;border-radius:20px;overflow:hidden}
+.health div{height:100%;transition:width .3s}
+#pHealth{background:linear-gradient(90deg,#76FF03,#00E5FF)} #eHealth{background:linear-gradient(90deg,#FF4081,#FF6D00)}
+.hrow{display:flex;gap:6px;align-items:center}
+.hrow span{font-size:12px;font-weight:900;color:#fff;min-width:58px;text-align:center}
+.score{font-size:16px;font-weight:900;color:#fff;text-align:center;background:#311B92;border-radius:12px;padding:4px}
+.msg{font-size:18px;font-weight:900;color:#FFD740;text-align:center;min-height:26px;text-shadow:0 2px 0 #311B92}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+button{border:2px solid #fff;border-radius:16px;padding:12px 4px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4);color:#fff;font-family:inherit}
+.b-punch{background:linear-gradient(180deg,#FF4081,#D50000)} .b-block{background:linear-gradient(180deg,#00BCD4,#0066FF)} .b-super{background:linear-gradient(180deg,#FFD740,#FF6D00);color:#311B92}
+.start{background:linear-gradient(180deg,#76FF03,#00B0FF);color:#311B92;font-size:22px;padding:14px;border:3px solid #fff;border-radius:18px;width:100%}
+.fist{position:absolute;top:34%;font-size:92px;z-index:10;pointer-events:none;opacity:0}
+#fistL{left:14%} #fistR{right:14%}
+.fist.showL{opacity:1;animation:fistL .8s ease} .fist.showR{opacity:1;animation:fistR .8s ease}
+@keyframes fistL{0%{left:14%;opacity:1;transform:scale(.8)}45%{left:54%;opacity:1;transform:scale(1.3)}75%{left:56%;opacity:1;transform:scale(1.3)}100%{left:14%;opacity:0}}
+@keyframes fistR{0%{right:14%;opacity:1;transform:scale(.8) scaleX(-1)}45%{right:54%;opacity:1;transform:scale(1.3) scaleX(-1)}75%{right:56%;opacity:1;transform:scale(1.3) scaleX(-1)}100%{right:14%;opacity:0}}
+.impact{position:absolute;top:32%;font-size:40px;z-index:11;pointer-events:none;opacity:0}
+#impactL{left:58%} #impactR{right:58%}
+.impact.show{opacity:1;animation:imp .7s ease}
+@keyframes imp{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.3)}100%{opacity:0}}
+</style></head><body oncontextmenu="return false"><div class="game">
+<header><img class="logo-img" src="https://ahmed-tv.github.io/My-games/logo.png" onerror="this.onerror=null;this.src='../../logo.png';this.onerror=null;this.src='logo.png';" alt="لوجو أحمد"><div class="head-txt"><div class="brand" style="font-size:24px">بنك الالعاب</div><div class="names" style="font-size:16px">أحمد عبد العزيز</div><div class="ahmed" style="font-size:14px">Ahmed Abdelaziz • Ahmed TV</div></div></header>
+<div class="panel" id="startPanel"><div class="title">🥊 لعبة الملاكمة 🥊</div><div style="text-align:center;font-weight:900;color:#fff;font-size:16px">أحمد عبد العزيز • Ahmed Abdelaziz</div><div class="sub">أحمد ضد الكمبيوتر - مين هيكسب؟</div>
+<div class="arena"><div class="ring">
+<div class="fighter bounce"><div class="fighter-row"><span id="sFaceA">😤</span><span class="glove">🥊</span></div><span class="fname" style="background:#D50000">أحمد 🔴</span></div>
+<div style="font-size:34px;color:#fff;font-weight:900">VS</div>
+<div class="fighter bounce"><div class="fighter-row"><span class="glove" style="transform:scaleX(-1)">🥊</span><span>😡</span></div><span class="fname" style="background:#0066FF">الكمبيوتر 🔵</span></div>
+</div></div>
+<button class="start" onclick="startGame()">🥊 ابدأ الماتش ضد الكمبيوتر 🥊</button><div style="text-align:center;color:#fff;font-weight:900">الكمبيوتر بيتحرك وبيضرب لوحده - صد واضرب!</div></div>
+<div class="panel hidden" id="playPanel">
+<div class="hrow"><span>أحمد</span><div class="health" style="flex:1"><div id="pHealth" style="width:100%"></div></div><span id="pTxt">100</span></div>
+<div class="hrow"><span>الكمبيوتر</span><div class="health" style="flex:1"><div id="eHealth" style="width:100%"></div></div><span id="eTxt">140</span></div>
+<div class="score" id="scoreTxt">الجولة 1 - نقاطك: 0 - الكمبيوتر: 0</div>
+<div class="arena"><div class="fist" id="fistL">🥊</div><div class="fist" id="fistR">🥊</div><div class="impact" id="impactL">💥</div><div class="impact" id="impactR">💥</div><div class="ring">
+<div class="fighter bounce" id="pBox"><div class="fighter-row"><span id="pFace">😤</span><span class="glove">🥊</span></div><span class="fname" style="background:#D50000">أحمد 🔴</span></div>
+<div style="font-size:30px">🥊</div>
+<div class="fighter bounce" id="eBox"><div class="fighter-row"><span class="glove" style="transform:scaleX(-1)">🥊</span><span id="eFace">😡</span></div><span class="fname" style="background:#0066FF">الكمبيوتر 🔵</span></div>
+</div><div class="msg" id="msg">يلا! الكمبيوتر هيضرب لوحده - صد واضرب! 👊</div></div>
+<div class="btns"><button class="b-punch" onclick="punch()">👊 اضرب</button><button class="b-block" onclick="block()">🛡️ صد</button><button class="b-super" onclick="superPunch()">💥 قاضية</button></div>
+</div>
+<div class="panel hidden" id="endPanel"><div class="title" id="endTitle">كسبت! 🏆</div><div class="sub" id="endText"></div><button class="start" onclick="location.reload()">🔄 العب تاني ضد الكمبيوتر</button></div>
+</div>
+<script>
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+let _lp=null; document.addEventListener('touchstart',e=>{_lp=setTimeout(()=>{},300)},{passive:true});
 
+let ph=100, eh=140, score=0, eScore=0, round=1, blocking=false, over=false, timer=null;
+function play(f){try{let a=new Audio('../../sounds/'+f);a.play().catch(()=>{})}catch(e){}}
+function playRound(n){ try{ let a=new Audio('../../sounds/gola'+n+'.mp3'); a.play().catch(()=>{ play('ebda.mp3'); }); }catch(e){ play('ebda.mp3'); } }
+function startGame(){document.getElementById('startPanel').classList.add('hidden');document.getElementById('playPanel').classList.remove('hidden');play('ahla.mp3');setTimeout(()=>{play('ebda.mp3'); setTimeout(()=>playRound(1),900);},900); timer=setInterval(enemyAttack,1100);}
+function update(){document.getElementById('pHealth').style.width=Math.max(0,ph)+'%';document.getElementById('eHealth').style.width=Math.max(0,eh/140*100)+'%';document.getElementById('pTxt').textContent=Math.max(0,Math.round(ph));document.getElementById('eTxt').textContent=Math.max(0,Math.round(eh));document.getElementById('scoreTxt').textContent='الجولة '+round+' - نقاطك: '+score+' - الكمبيوتر: '+eScore;}
+function say(t){document.getElementById('msg').textContent=t;}
+function doAnim(id,cls){let el=document.getElementById(id); el.classList.remove('hitL','hitR','shake','bounce'); void el.offsetWidth; el.classList.add(cls); setTimeout(()=>{el.classList.remove(cls); if(!over) el.classList.add('bounce');},320);}
+function showFist(side){document.getElementById('fistL').classList.remove('showL');document.getElementById('fistR').classList.remove('showR');document.getElementById('impactL').classList.remove('show');document.getElementById('impactR').classList.remove('show'); let el=document.getElementById(side=='L'?'fistL':'fistR'); let imp=document.getElementById(side=='L'?'impactL':'impactR'); void el.offsetWidth; void imp.offsetWidth; el.classList.add(side=='L'?'showL':'showR'); setTimeout(()=>imp.classList.add('show'),280); setTimeout(()=>{el.classList.remove('showL','showR'); imp.classList.remove('show');},820);}
+function punch(){if(over) return; showFist('L'); let dmg=5+Math.floor(Math.random()*6); eh-=dmg; score+=10; doAnim('pBox','hitL'); doAnim('eBox','shake'); document.getElementById('eFace').textContent='🤕'; setTimeout(()=>{if(!over) document.getElementById('eFace').textContent='😡';},450); say('👊 ضربة أحمد! ضربت الكمبيوتر -'+dmg); play('sah.mp3'); update(); checkEnd();}
+function block(){if(over) return; blocking=true; say('🛡️ انت بتصد دلوقتي - 2 ثانية!'); setTimeout(()=>{blocking=false; if(!over) say('خلاص - اضرب انت!');},2000);}
+function superPunch(){if(over) return; showFist('L'); if(Math.random()<0.45){let dmg=14+Math.floor(Math.random()*8); eh-=dmg; score+=30; doAnim('pBox','hitL'); doAnim('eBox','shake'); document.getElementById('eFace').textContent='😵'; setTimeout(()=>{if(!over) document.getElementById('eFace').textContent='😡';},500); say('💥 ضربة أحمد القاضية! -'+dmg); play('kesebt.mp3');} else {say('أوووف! القاضية فوتت!'); ph-=4; play('hawel.mp3');} update(); checkEnd();}
+function enemyAttack(){if(over) return; let r=Math.random(); if(r<0.68){ showFist('R'); doAnim('eBox','hitR'); doAnim('pBox','shake'); if(blocking){say('🛡️ صدتها صح يا بطل!'); score+=5; play('sah.mp3');} else {let dmg=9+Math.floor(Math.random()*9); ph-=dmg; eScore+=10; document.getElementById('pFace').textContent='😖'; setTimeout(()=>{if(!over) document.getElementById('pFace').textContent='😤';},450); say('💙 ضربة الكمبيوتر! ضرب أحمد -'+dmg); play('ghalat.mp3');} } else if(r<0.8){say('الكمبيوتر فوت الضربة! اضرب انت!');} else {say('الكمبيوتر بيجهز... خد بالك! 🛡️');} update(); checkEnd();}
+function checkEnd(){ if(eh<=0){over=true; clearInterval(timer); document.getElementById('playPanel').classList.add('hidden'); document.getElementById('endPanel').classList.remove('hidden'); document.getElementById('endTitle').textContent='كسبت يا بطل! 🏆🥊'; document.getElementById('endText').textContent='أحمد كسب الكمبيوتر - جمعت '+score+' نقطة'; play('kesebt.mp3'); return;} if(ph<=0){over=true; clearInterval(timer); document.getElementById('playPanel').classList.add('hidden'); document.getElementById('endPanel').classList.remove('hidden'); document.getElementById('endTitle').textContent='الكمبيوتر كسب الجولة دي 💪'; document.getElementById('endText').textContent='حاول تاني يا أحمد - دوس العب تاني'; play('hawel.mp3'); return;} if(score>=120 && round==2){round=3; eh=140; ph=100; say('الجولة 3 بدأت! - كمل يا بطل!'); playRound(3); update();} if(score>=60 && round==1){round=2; eh=140; ph=100; say('الجولة 2 بدأت! - كمل يا بطل!'); playRound(2); update();} }
+</script></body></html>
