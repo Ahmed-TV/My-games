@@ -3,18 +3,18 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-body{background:#000;display:flex;justify-content:center;font-family:Arial;overflow:hidden;height:100dvh}
-.game{width:100%;max-width:560px;height:100dvh;background:#111 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20" fill="%23111"/><circle cx="2" cy="2" r="1" fill="%23333"/></svg>');border:4px solid #00FF00;box-shadow:0 0 30px #00FF00, inset 0 0 40px #000;display:flex;flex-direction:column;overflow:hidden;position:relative}
+body{background:#000;display:flex;justify-content:center;font-family:Arial;overflow:hidden;height:100dvh;height:100svh;height:100vh}
+.game{width:100%;max-width:560px;height:100dvh;height:100svh;height:100vh;max-height:100dvh;max-height:100svh;height:100svh;height:100vh;background:#111 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20" fill="%23111"/><circle cx="2" cy="2" r="1" fill="%23333"/></svg>');border:4px solid #00FF00;box-shadow:0 0 30px #00FF00, inset 0 0 40px #000;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .game::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.18) 3px 4px);pointer-events:none;z-index:9}
-header{display:flex;align-items:center;gap:8px;background:#000;border-bottom:4px solid #FFD700;padding:6px 8px;z-index:2}
-.logo{width:64px;height:64px;border-radius:50%;border:3px solid #FFD700;object-fit:cover;box-shadow:0 0 12px #FFD700}
+header{flex:0 0 58px;display:flex;align-items:center;gap:6px;background:#000;border-bottom:4px solid #FFD700;padding:6px 8px;z-index:2}
+.logo{width:52px;height:52px;border-radius:50%;border:3px solid #FFD700;object-fit:cover;box-shadow:0 0 12px #FFD700}
 .head-txt{flex:1;text-align:center}
 .brand{font-family:'Press Start 2P',monospace;font-size:14px;color:#00FF00;text-shadow:2px 2px 0 #000,0 0 10px #00FF00}
 .names{font-size:11px;font-weight:900;color:#FFD700;margin-top:4px}
 .arcade{font-family:'Press Start 2P',monospace;font-size:9px;color:#FF00FF;text-align:center;padding:4px;background:#000;border:2px solid #FF00FF;margin:6px 8px;border-radius:8px;letter-spacing:1px}
-.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;margin:0 8px 8px;z-index:2}
+.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0;margin:0 8px 8px;z-index:2}
 .hidden{display:none!important}
-.title{font-family:'Press Start 2P',monospace;font-size:18px;color:#FFD700;text-align:center;text-shadow:3px 3px 0 #FF0000,0 0 18px #FFD700;margin-top:12px;line-height:1.6}
+.title{font-family:'Press Start 2P',monospace;font-size:16px;color:#FFD700;text-align:center;text-shadow:3px 3px 0 #FF0000,0 0 18px #FFD700;margin-top:12px;line-height:1.6}
 .sub{font-size:16px;font-weight:900;color:#fff;text-align:center;margin:8px;background:#222;border:2px solid #00FFFF;border-radius:10px;padding:8px}
 .bigbtn{margin:14px auto;background:#FF0000;color:#fff;border:4px solid #FFD700;border-radius:0;padding:18px 28px;font-family:'Press Start 2P',monospace;font-size:14px;cursor:pointer;box-shadow:6px 6px 0 #000,0 0 18px #FF0000;animation:blink 1s infinite}
 @keyframes blink{50%{box-shadow:6px 6px 0 #000,0 0 30px #FFD700}}
@@ -40,7 +40,7 @@ header{display:flex;align-items:center;gap:8px;background:#000;border-bottom:4px
 .hp{font-family:'Press Start 2P',monospace;font-size:10px}
 .vs{font-family:'Press Start 2P',monospace;font-size:16px;color:#FFD700;align-self:center;text-shadow:3px 3px 0 #000}
 .msg{font-size:17px;font-weight:900;text-align:center;background:#000;color:#00FF00;border:2px solid #00FF00;border-radius:8px;padding:8px;min-height:42px}
-.ctrl{margin-top:6px;background:#222;border:3px solid #FFD700;border-radius:14px;padding:8px}
+.ctrl{flex:0 0 auto;margin-top:4px;background:#222;border:3px solid #FFD700;border-radius:14px;padding:8px}
 .joystick{display:flex;justify-content:center;gap:8px}
 .joystick button{flex:1;padding:16px 4px;font-size:17px;font-weight:900;border:3px solid #fff;border-radius:50px;color:#fff;cursor:pointer;box-shadow:0 5px 0 #000}
 .joystick button:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
@@ -86,7 +86,7 @@ if(eh<=0){
 if(ph<=0){
   losses++;
   if(losses>=2){over=true;clearInterval(timer);document.getElementById('playPanel').classList.add('hidden');document.getElementById('endPanel').classList.remove('hidden');document.getElementById('endTitle').textContent='خسرت الماتش! - خسرت جولتين';document.getElementById('endText').textContent='خسرت جولتين - النتيجة '+wins+' - '+losses+' - دوس العب تاني';play('khesert.mp3');setTimeout(()=>play('hawel.mp3'),1200);return;}
-  if(round<3){let oldRound=round;round++;eh=160+round*20;ph=80;say('خسرت الجولة '+roundName(oldRound)+' - النتيجة '+wins+' - '+losses);play('khesert.mp3');setTimeout(()=>{say('الجولة '+roundName(round)+' - يلا يا أحمد!');playRound(round);update();},1200);update();return;}
+  if(round<3){let oldRound=round;round++;eh=160+round*20;ph=80;say('خسرت الجولة '+roundName(oldRound)+' - النتيجة '+wins+' - '+losses);play('hawel.mp3');setTimeout(()=>{say('الجولة '+roundName(round)+' - يلا يا أحمد!');playRound(round);update();},1200);update();return;}
 }
 }
 </script></body></html>
