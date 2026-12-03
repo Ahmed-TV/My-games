@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>لعبة المصارعة - أحمد - Ahmed TV</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{background:#000;display:flex;justify-content:center;font-family:Arial;overflow:hidden;height:100dvh}
+.game{width:100%;max-width:560px;height:100dvh;background:#111 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20" fill="%23111"/><circle cx="2" cy="2" r="1" fill="%23333"/></svg>');border:4px solid #00FF00;box-shadow:0 0 30px #00FF00, inset 0 0 40px #000;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.game::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.18) 3px 4px);pointer-events:none;z-index:9}
+header{display:flex;align-items:center;gap:8px;background:#000;border-bottom:4px solid #FFD700;padding:6px 8px;z-index:2}
+.logo{width:64px;height:64px;border-radius:50%;border:3px solid #FFD700;object-fit:cover;box-shadow:0 0 12px #FFD700}
+.head-txt{flex:1;text-align:center}
+.brand{font-family:'Press Start 2P',monospace;font-size:14px;color:#00FF00;text-shadow:2px 2px 0 #000,0 0 10px #00FF00}
+.names{font-size:11px;font-weight:900;color:#FFD700;margin-top:4px}
+.arcade{font-family:'Press Start 2P',monospace;font-size:9px;color:#FF00FF;text-align:center;padding:4px;background:#000;border:2px solid #FF00FF;margin:6px 8px;border-radius:8px;letter-spacing:1px}
+.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;margin:0 8px 8px;z-index:2}
+.hidden{display:none!important}
+.title{font-family:'Press Start 2P',monospace;font-size:18px;color:#FFD700;text-align:center;text-shadow:3px 3px 0 #FF0000,0 0 18px #FFD700;margin-top:12px;line-height:1.6}
+.sub{font-size:16px;font-weight:900;color:#fff;text-align:center;margin:8px;background:#222;border:2px solid #00FFFF;border-radius:10px;padding:8px}
+.bigbtn{margin:14px auto;background:#FF0000;color:#fff;border:4px solid #FFD700;border-radius:0;padding:18px 28px;font-family:'Press Start 2P',monospace;font-size:14px;cursor:pointer;box-shadow:6px 6px 0 #000,0 0 18px #FF0000;animation:blink 1s infinite}
+@keyframes blink{50%{box-shadow:6px 6px 0 #000,0 0 30px #FFD700}}
+.score{font-family:'Press Start 2P',monospace;font-size:11px;color:#00FF00;background:#000;border:2px solid #00FF00;border-radius:8px;padding:8px;text-align:center}
+.ring{flex:1;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 60%,#0f3460 100%);border:3px solid #FFD700;border-radius:12px;margin:6px 0;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;padding:10px 10px 30px}
+.ring::before{content:"";position:absolute;left:10px;right:10px;bottom:18px;height:6px;background:#FFD700;border-radius:3px}
+.crowd{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:18px;letter-spacing:4px;opacity:.9}
+.fighter{width:44%;background:#fff;border:3px solid #000;border-radius:12px;padding:8px;text-align:center;position:relative;transition:transform .15s;box-shadow:4px 4px 0 #000;animation:realMove 1.2s ease-in-out infinite}
+@keyframes realMove{0%,100%{transform:translateY(0) translateX(0) rotate(0deg)}25%{transform:translateY(-6px) translateX(3px) rotate(1deg)}50%{transform:translateY(0) translateX(0) rotate(0deg)}75%{transform:translateY(-4px) translateX(-3px) rotate(-1deg)}}
+.fighter:nth-child(3){animation:realMove2 1.4s ease-in-out infinite}
+@keyframes realMove2{0%,100%{transform:translateY(0) translateX(0) rotate(0deg)}25%{transform:translateY(-5px) translateX(-4px) rotate(-1deg)}50%{transform:translateY(0) translateX(0) rotate(0deg)}75%{transform:translateY(-6px) translateX(4px) rotate(1deg)}}
+.fighter .face{display:inline-block;animation:faceMove .8s ease-in-out infinite}
+@keyframes faceMove{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.12) rotate(3deg)}}
+.fighter.hit{animation:none!important;transform:translateX(22px) scale(1.05) rotate(6deg)!important}
+.fighter.hitL{animation:none!important;transform:translateX(-22px) scale(1.05) rotate(-6deg)!important}
+.fighter.blocking{border-color:#00FF00;box-shadow:0 0 18px #00FF00}
+.fighter .face{font-size:58px;filter:drop-shadow(2px 2px 0 #000)}
+.fighter-logo{width:70px;height:70px;border-radius:50%;border:3px solid #FFD700;object-fit:cover;box-shadow:0 0 12px #FFD700;display:inline-block;animation:faceMove .8s ease-in-out infinite}
+.fighter .nm{font-size:15px;font-weight:900;margin:2px}
+.bar{height:18px;background:#300;border:2px solid #fff;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00FF00,#FFD700);transition:width .3s}
+.bar.e i{background:linear-gradient(90deg,#FF0000,#FF00FF)}
+.hp{font-family:'Press Start 2P',monospace;font-size:10px}
+.vs{font-family:'Press Start 2P',monospace;font-size:16px;color:#FFD700;align-self:center;text-shadow:3px 3px 0 #000}
+.msg{font-size:17px;font-weight:900;text-align:center;background:#000;color:#00FF00;border:2px solid #00FF00;border-radius:8px;padding:8px;min-height:42px}
+.ctrl{margin-top:6px;background:#222;border:3px solid #FFD700;border-radius:14px;padding:8px}
+.joystick{display:flex;justify-content:center;gap:8px}
+.joystick button{flex:1;padding:16px 4px;font-size:17px;font-weight:900;border:3px solid #fff;border-radius:50px;color:#fff;cursor:pointer;box-shadow:0 5px 0 #000}
+.joystick button:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+.j1{background:#FF5722}.j2{background:#2196F3}.j3{background:#4CAF50}
+.joy-hint{font-size:12px;font-weight:900;color:#FFD700;text-align:center;margin-top:6px}
+</style></head>
+<body><div class="game">
+<header><img class="logo" src="https://ahmed-tv.github.io/My-games/logo.png"><div class="head-txt"><div class="brand">بنك الالعاب</div><div class="names">أحمد عبد العزيز • Ahmed TV</div></div></header>
 
+<div id="startPanel" class="panel"><div class="title">المصارعة</div><div class="sub">أحمد 🤼 ضد الكمبيوتر 🦹<br>اصارع واكسب !</div><div style="text-align:center"><img src="https://ahmed-tv.github.io/My-games/logo.png" style="width:80px;height:80px;border-radius:50%;border:3px solid #FFD700"> <span style="font-size:50px">🤼</span> <span style="font-size:74px">👹</span></div><div class="sub" style="color:#FFD700">🎮 دوس ابدأ</div><button class="bigbtn" onclick="startGame()">▶ ابدأ</button></div>
+<div id="playPanel" class="panel hidden">
+<div class="score">فوز <span id="wins">0</span> - خسارة <span id="losses">0</span> | النقاط <span id="score">0</span> &nbsp; الجولة <span id="round">الأولى</span></div>
+<div class="ring"><div class="crowd">👏👏👏👏👏👏👏👏</div>
+<div class="fighter" id="pBox"><img class="fighter-logo" id="pFace" src="https://ahmed-tv.github.io/My-games/logo.png"><div class="nm">أحمد</div><div class="bar"><i id="pBar" style="width:100%"></i></div><div class="hp">طاقة <span id="pHp">80</span></div></div>
+<div class="vs">ضد</div>
+<div class="fighter" id="eBox"><div class="face" id="eFace" style="font-size:58px">👹</div><div class="nm">الكمبيوتر</div><div class="bar e"><i id="eBar" style="width:100%"></i></div><div class="hp">طاقة <span id="eHp">160</span></div></div>
+</div>
+<div class="msg" id="msg">دوس اصارع!</div>
+<div class="ctrl"><div class="joystick"><button class="j1" onclick="doHit()">🤼<br>اصارع</button><button class="j2" onclick="doBlock()">🛡️<br>صد</button><button class="j3" onclick="doPin()">💥<br>تثبيت</button></div><div class="joy-hint">🕹️ اصارع = ضربة &nbsp; صد = حماية &nbsp; تثبيت = ضربة قوية</div></div>
+</div>
+<div id="endPanel" class="panel hidden"><div class="title" id="endTitle">كسبت!</div><div class="sub" id="endText"></div><button class="bigbtn" onclick="startGame()">▶ العب تاني</button></div>
+</div>
+<script>
+let ph=80,eh=160,score=0,round=1,wins=0,losses=0,over=false,blocking=false,timer=null;
+function play(f){try{let a=new Audio('../../sounds/'+f);a.play().catch(()=>{});}catch(e){}}
+function playRound(n){try{let a=new Audio('../../sounds/gola'+n+'.mp3');a.play().catch(()=>{});}catch(e){}}
+function roundName(n){return n==1?'الأولى':n==2?'الثانية':'الثالثة';}
+function showRound(n){say('الجولة '+roundName(n)+' - يلا يا أحمد!');playRound(n);update();}
+function update(){document.getElementById('pBar').style.width=ph+'%';document.getElementById('eBar').style.width=eh+'%';document.getElementById('pHp').textContent=ph;document.getElementById('eHp').textContent=eh;document.getElementById('score').textContent=score;document.getElementById('round').textContent=roundName(round);let wEl=document.getElementById('wins');if(wEl)wEl.textContent=wins;let lEl=document.getElementById('losses');if(lEl)lEl.textContent=losses;}
+function say(t){document.getElementById('msg').textContent=t;}
+function anim(id,cls){let el=document.getElementById(id);el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),300);}
+function startGame(){ph=80;eh=160;score=0;round=1;wins=0;losses=0;over=false;blocking=false;document.getElementById('startPanel').classList.add('hidden');document.getElementById('endPanel').classList.add('hidden');document.getElementById('playPanel').classList.remove('hidden');document.getElementById('pFace').style.filter='none';document.getElementById('eFace').textContent='👹';update();say('يلا يا أحمد! GAME ابدأ!');play('ahla.mp3');setTimeout(()=>{play('ebda.mp3');setTimeout(()=>{say('الجولة الأولى - يلا يا أحمد!');playRound(1);},900);},900);if(timer)clearInterval(timer);timer=setInterval(enemyAttack,900);}
+function doHit(){if(over)return;let dmg=4+Math.floor(Math.random()*4);eh=Math.max(0,eh-dmg);score+=10;anim('eBox','hit');anim('pBox','hitL');document.getElementById('eFace').textContent='🤕';setTimeout(()=>{if(!over)document.getElementById('eFace').textContent='👹';},400);say('💥 حركة أحمد! -'+dmg+' - كمل!');play('sah.mp3');update();checkEnd();}
+function doBlock(){if(over)return;blocking=true;document.getElementById('pBox').classList.add('blocking');say('🛡️ أحمد بيصد! - الكمبيوتر مش هيعرف يضربك 2 ثانية!');play('sah.mp3');setTimeout(()=>{blocking=false;document.getElementById('pBox').classList.remove('blocking');if(!over)say('خلاص - اصارع انت! دوس اصارع!');},2000);update();}
+function doPin(){if(over)return;let dmg=12+Math.floor(Math.random()*7);eh=Math.max(0,eh-dmg);score+=30;anim('eBox','hit');anim('pBox','hitL');document.getElementById('eFace').textContent='😵';setTimeout(()=>{if(!over)document.getElementById('eFace').textContent='👹';},600);say('💥💥 تثبيت أحمد القاضي! -'+dmg+' - يا بطل!');play('kesebt.mp3');update();checkEnd();}
+function enemyAttack(){if(over)return;let r=Math.random();if(r<0.78){if(blocking){say('🛡️ صدتها صح يا أحمد! +5');score+=5;play('sah.mp3');}else{let dmg=12+Math.floor(Math.random()*9);ph=Math.max(0,ph-dmg);anim('pBox','hit');document.getElementById('pFace').style.filter='grayscale(1) brightness(0.6)';setTimeout(()=>{if(!over)document.getElementById('pFace').style.filter='none';},400);say('💙 حركة الكمبيوتر! -'+dmg);play('ghalat.mp3');}}else if(r<0.80){say('الكمبيوتر فوت الحركة! اصارع انت!');}else{say('الكمبيوتر بيجهز... دوس صد! 🛡️');}update();checkEnd();}
+function checkEnd(){
+if(eh<=0){
+  wins++;
+  if(wins>=2){over=true;clearInterval(timer);document.getElementById('playPanel').classList.add('hidden');document.getElementById('endPanel').classList.remove('hidden');document.getElementById('endTitle').textContent='كسبت الماتش! 🏆 - كسبت جولتين!';document.getElementById('endText').textContent='أحمد كسب جولتين - النتيجة '+wins+' - '+losses+' - جمعت '+score+' نقطة';play('kesebt.mp3');return;}
+  if(round<3){let oldRound=round;round++;eh=160+round*20;ph=80;score+=50;say('كسبت الجولة '+roundName(oldRound)+'! - النتيجة '+wins+' - '+losses);play('kesebt.mp3');setTimeout(()=>{say('الجولة '+roundName(round)+' - يلا يا أحمد!');playRound(round);update();},1200);update();return;}
+}
+if(ph<=0){
+  losses++;
+  if(losses>=2){over=true;clearInterval(timer);document.getElementById('playPanel').classList.add('hidden');document.getElementById('endPanel').classList.remove('hidden');document.getElementById('endTitle').textContent='خسرت الماتش! - خسرت جولتين';document.getElementById('endText').textContent='خسرت جولتين - النتيجة '+wins+' - '+losses+' - دوس العب تاني';play('khesert.mp3');setTimeout(()=>play('hawel.mp3'),1200);return;}
+  if(round<3){let oldRound=round;round++;eh=160+round*20;ph=80;say('خسرت الجولة '+roundName(oldRound)+' - النتيجة '+wins+' - '+losses);play('khesert.mp3');setTimeout(()=>{say('الجولة '+roundName(round)+' - يلا يا أحمد!');playRound(round);update();},1200);update();return;}
+}
+}
+</script></body></html>
