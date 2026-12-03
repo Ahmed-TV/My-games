@@ -2,24 +2,24 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#311B92"><title>لعبة الملاكمة - أحمد عبد العزيز - Ahmed Abdelaziz - Ahmed TV</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-touch-callout:none!important;}
-html,body{height:100%;height:100dvh}
+html{height:100%;height:100vh;height:100dvh;height:100svh} body{height:100%;height:100vh;height:100dvh;height:100svh}
 body{background:#0D47A1;display:flex;justify-content:center;align-items:center;font-family:Arial,sans-serif;overflow:hidden}
-.game{width:100%;max-width:520px;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(145deg,#00BCD4,#76FF03,#FF4081,#7C4DFF);border:3px solid #311B92;border-radius:20px;padding:6px;overflow:hidden}
+.game{width:100%;max-width:520px;height:100%;height:100vh;height:100dvh;height:100svh;max-height:100vh;max-height:100dvh;max-height:100svh;max-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(145deg,#00BCD4,#76FF03,#FF4081,#7C4DFF);border:3px solid #311B92;border-radius:20px;padding:6px;overflow:hidden}
 header{flex:0 0 86px;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#311B92,#00BCD4);border:2px solid #18FFFF;border-radius:14px;padding:4px 8px}
 .logo-img{width:82px;background:#FF9100;color:#fff;font-weight:900;height:82px;min-width:82px;border-radius:50%;border:3px solid #18FFFF;object-fit:cover;background:#FF9100}
 .head-txt{flex:1;text-align:center;line-height:1.1}
 .brand{font-size:20px;font-weight:900;color:#18FFFF}.names{font-size:13px;font-weight:900;color:#76FF03}.ahmed{font-size:13px;font-weight:900;color:#18FFFF}
-.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;margin-top:4px;gap:4px}
+.panel{flex:1;display:flex;flex-direction:column;overflow:hidden;margin-top:4px;gap:3px;min-height:0}
 .hidden{display:none!important}
-.title{font-size:34px;font-weight:900;color:#fff;text-align:center;text-shadow:0 3px 0 #311B92;margin-top:6px}
+.title{font-size:28px;font-weight:900;color:#fff;text-align:center;text-shadow:0 3px 0 #311B92;margin-top:6px}
 .sub{font-size:16px;font-weight:900;color:#FFD740;text-align:center}
-.arena{flex:1;min-height:0;background:linear-gradient(180deg,#311B92,#0D47A1);border:2px solid #18FFFF;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6px}
-.ring{flex:1;min-height:0;display:flex;flex-direction:row;direction:ltr;align-items:flex-end;justify-content:space-between;padding:0 6px 4px;position:relative}
+.arena{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#311B92,#0D47A1);border:2px solid #18FFFF;border-radius:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6px}
+.ring{flex:0 0 auto;min-height:0;padding:10px 6px 6px;display:flex;flex-direction:row;direction:ltr;align-items:flex-end;justify-content:space-between;padding:0 6px 4px;position:relative}
 .ring:before{content:"";position:absolute;left:10px;right:10px;bottom:0;height:6px;background:#FFD740;border-radius:10px}
 .fighter{width:42%;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
 .fighter-row{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;white-space:nowrap;line-height:1}
-.fighter-row span{font-size:72px;line-height:1;display:inline-block}
-.fighter-row .glove{font-size:56px}
+.fighter-row span{font-size:62px;line-height:1;display:inline-block}
+.fighter-row .glove{font-size:48px}
 .fname{font-size:13px;font-weight:900;color:#fff;border-radius:10px;padding:3px 8px}
 .bounce{animation:bounce .7s infinite alternate}
 @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-6px)}}
@@ -35,11 +35,11 @@ header{flex:0 0 86px;display:flex;align-items:center;gap:6px;background:linear-g
 .hrow span{font-size:12px;font-weight:900;color:#fff;min-width:58px;text-align:center}
 .score{font-size:16px;font-weight:900;color:#fff;text-align:center;background:#311B92;border-radius:12px;padding:4px}
 .msg{font-size:18px;font-weight:900;color:#FFD740;text-align:center;min-height:26px;text-shadow:0 2px 0 #311B92}
-.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-button{border:2px solid #fff;border-radius:16px;padding:12px 4px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4);color:#fff;font-family:inherit}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:0 0 58px;padding-bottom:2px}
+button{border:2px solid #fff;border-radius:16px;padding:10px 4px;min-height:52px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4);color:#fff;font-family:inherit}
 .b-punch{background:linear-gradient(180deg,#FF4081,#D50000)} .b-block{background:linear-gradient(180deg,#00BCD4,#0066FF)} .b-super{background:linear-gradient(180deg,#FFD740,#FF6D00);color:#311B92}
 .start{background:linear-gradient(180deg,#76FF03,#00B0FF);color:#311B92;font-size:22px;padding:14px;border:3px solid #fff;border-radius:18px;width:100%}
-.fist{position:absolute;top:34%;font-size:92px;z-index:10;pointer-events:none;opacity:0}
+.fist{position:absolute;top:58%;font-size:92px;z-index:10;pointer-events:none;opacity:0}
 #fistL{left:14%} #fistR{right:14%}
 .fist.showL{opacity:1;animation:fistL .8s ease} .fist.showR{opacity:1;animation:fistR .8s ease}
 @keyframes fistL{0%{left:14%;opacity:1;transform:scale(.8)}45%{left:54%;opacity:1;transform:scale(1.3)}75%{left:56%;opacity:1;transform:scale(1.3)}100%{left:14%;opacity:0}}
