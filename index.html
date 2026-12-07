@@ -96,8 +96,8 @@
 </style>
 </head>
 <body>
- <audio id="welcomeAudio" src="ahla.mp3" preload="auto"></audio>
- <button onclick="document.getElementById('welcomeAudio').play();alert('جرب الصوت')" style="position:fixed;top:10px;left:10px;z-index:10000;padding:10px;background:#FFD700;border:none;border-radius:10px;font-weight:900;">▶ جرب الصوت</button>
+ 
+
 <div id="splash" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px;box-sizing:border-box;">
 <img src="logo.png" style="width:260px;height:260px;border-radius:50%;border:5px solid #FFD700;object-fit:cover;">
 <h1 style="color:#FFD700;font-size:3.2rem;margin:0;line-height:1.1;font-weight:900;">Ahmed TV</h1>
@@ -107,19 +107,10 @@
 </div>
 <script>
 var splash=document.getElementById('splash');
-var audio=document.getElementById('welcomeAudio');
 if (window.matchMedia('(display-mode: standalone)').matches) {
 splash.style.background='#00c853';
 }
-splash.addEventListener('click', function(){
-if(audio) {
-audio.play();
-setTimeout(function(){splash.style.display='none';},1000);
-} else {
-splash.style.display='none';
-}
-});
-setTimeout(function(){splash.style.display='none';},5000);
+setTimeout(function(){splash.style.display='none';},2000);
 </script>
 
   <!-- البنر -->
