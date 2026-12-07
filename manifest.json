@@ -6,12 +6,12 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#00c853",
-  "theme_color": "#00c853",,
+  "theme_color": "#00c853",
   "icons": [
     {
-      "src": "splash-icon.jpg",
+      "src": "splash-icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
