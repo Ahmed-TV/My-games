@@ -103,14 +103,18 @@
 <h2 style="color:#FFD700;font-size:3rem;margin:0;line-height:1.2;font-weight:900;">أحمد عبدالعزيز</h2>
 <h3 style="color:#fff;font-size:3.5rem;margin:0;line-height:1.1;font-weight:900;text-align:center;">مرحبا بك فى</h3>
 <h3 style="color:#FFD700;font-size:4.2rem;margin:0;line-height:1.1;font-weight:900;text-align:center;">بنك الألعاب</h3>
-</div>
 <script>
+var splash=document.getElementById('splash');
+var audio=document.getElementById('welcomeAudio');
 if (window.matchMedia('(display-mode: standalone)').matches) {
-document.getElementById('splash').style.background='#00c853';
-setTimeout(function(){document.getElementById('splash').style.display='none';},2000);
-} else {
-setTimeout(function(){document.getElementById('splash').style.display='none';},2000);
+splash.style.background='#00c853';
 }
+splash.addEventListener('click', function(){
+if(audio) audio.play();
+splash.style.display='none';
+});
+setTimeout(function(){splash.style.display='none';},3000);
+</script>
 </script>
   <!-- البنر -->
   <div class="banner-container">
