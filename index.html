@@ -101,7 +101,13 @@
 <h1 style="color:#FFD700;font-size:2rem;margin:15px 0 0 0;">أحمد عبدالعزيز</h1>
 <h2 style="color:#fff;font-size:1.4rem;margin:5px 0 0 0;">بنك الألعاب</h2>
 </div>
-<script>setTimeout(function(){document.getElementById('splash').style.display='none';},2000);</script>
+<script>
+if (window.matchMedia('(display-mode: standalone)').matches) {
+document.getElementById('splash').style.display='none';
+} else {
+setTimeout(function(){document.getElementById('splash').style.display='none';},2000);
+}
+</script>
   <!-- البنر -->
   <div class="banner-container">
     <img src="https://raw.githubusercontent.com/Ahmed-TV/My-games/main/banner (1).webp" alt="Ahmed TV Banner" class="banner-img">
