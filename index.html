@@ -111,12 +111,16 @@ if (window.matchMedia('(display-mode: standalone)').matches) {
 splash.style.background='#00c853';
 }
 splash.addEventListener('click', function(){
-if(audio) audio.play();
+if(audio) {
+audio.play();
+setTimeout(function(){splash.style.display='none';},1000);
+} else {
 splash.style.display='none';
+}
 });
-setTimeout(function(){splash.style.display='none';},3000);
+setTimeout(function(){splash.style.display='none';},5000);
 </script>
-</script>
+
   <!-- البنر -->
   <div class="banner-container">
     <img src="https://raw.githubusercontent.com/Ahmed-TV/My-games/main/banner (1).webp" alt="Ahmed TV Banner" class="banner-img">
