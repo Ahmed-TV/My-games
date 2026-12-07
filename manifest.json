@@ -9,7 +9,7 @@
   "theme_color": "#00c853",
   "icons": [
     {
-      "src": "splash-icon.png",
+      "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
