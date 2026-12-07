@@ -105,7 +105,8 @@
 </div>
 <script>
 if (window.matchMedia('(display-mode: standalone)').matches) {
-document.getElementById('splash').style.display='none';
+document.getElementById('splash').style.background='#00c853';
+setTimeout(function(){document.getElementById('splash').style.display='none';},2000);
 } else {
 setTimeout(function(){document.getElementById('splash').style.display='none';},2000);
 }
