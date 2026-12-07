@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
  <meta name="google-site-verification" content="w_nBCgFaKAByttnaDN_qRWGWw1pFxBwpwNv1wGoyBzw" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <meta name="theme-color" content="#00c853">
  <link rel="preload" as="image" href="banner (1).webp">
  <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -12,13 +11,13 @@
  <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Ahmed TV - بنك الألعاب">
 <style>
-  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: #00c853;
-    background: linear-gradient(to bottom, #00c853 0%, #ffe600 20%, #ff9600 40%, #ff0000 60%, #0064ff 80%, #9600ff 100%);
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    color: #fff;
+    min-height: 100vh;
     text-align: center;
-   
   }
 
   .banner-container {
@@ -26,12 +25,13 @@
     display: flex;
     justify-content: center;
     background-color: #000;
-  background-color: #000;
+  }
+
   .banner-img {
     width: 100%;
     max-width: 600px;
-    max-width: 100%;
-    max-width: 600px;
+    height: auto;
+    display: block;
     object-fit: contain;
   }
 
@@ -1191,8 +1191,21 @@ document.addEventListener('selectstart',function(e){e.preventDefault();return fa
 </style>
    <!-- قوس قزح هو الأصل - مفيش أبيض - مفيش خط -->
 <style>
-  
-  
+  html { background: #9600ff !important; }
+  body {
+    margin: 0 !important;
+    min-height: 100vh !important;
+    background: linear-gradient(to bottom,
+      #00c853 0%,
+      #ffe600 20%,
+      #ff9600 40%,
+      #ff0000 60%,
+      #0064ff 80%,
+      #9600ff 100%
+    ) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+  }
   h1, h2, h3, p, span, div {
     text-shadow: 0 2px 8px rgba(0,0,0,0.9) !important;
   }
