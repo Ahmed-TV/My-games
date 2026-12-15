@@ -1258,6 +1258,16 @@ try{ playWelcome(); }catch(e){}
   document.addEventListener(ev, playWelcome, {once:true, passive:true});
 });
 </script>
+   <style>*{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}</style>
+<script>
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+document.onkeydown=function(e){
+if(e.keyCode==123) return false;
+if(e.ctrlKey && (e.keyCode==85||e.keyCode==83||e.keyCode==67)) return false;
+};
+</script>
 
 
 </body>
