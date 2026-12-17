@@ -89,7 +89,7 @@ self.addEventListener("activate",e=>{
  e.waitUntil((async()=>{
   const keys=await caches.keys();
   // امسح نسخ الموقع ده بس، ومتلمسش كاش المواقع التانية
-  await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));
+  await Promise.all(keys.filter(k=>new RegExp("^"+PREFIX+"v\\d+$").test(k)&&k!==CACHE).map(k=>caches.delete(k)));
   await self.clients.claim();
  })());
 });
