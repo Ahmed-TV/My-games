@@ -1,6 +1,6 @@
 const SCOPE=new URL(self.registration.scope).pathname;
 const PREFIX="ahmed-tv"+SCOPE.replace(/[^a-z0-9]+/gi,"-");
-const CACHE=PREFIX+"v13";
+const CACHE=PREFIX+"v14";
 async function put(cache,url){
  try{
   const res=await fetch(url,{cache:"reload"});
@@ -34,6 +34,18 @@ async function cachePage(cache,url,deep){
    if(abs.origin===self.location.origin){abs.hash="";found.add(abs.href);}
   }catch(_){}
  }
+
+ const re3=/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi;
+ while((m=re3.exec(txt))){
+  try{const abs=new URL(m[1].trim(),url);if(abs.origin===self.location.origin){abs.hash="";found.add(abs.href);}}catch(_){}
+ }
+ const re4=/(?:srcset|data-src|poster)\s*=\s*["']([^"']+)["']/gi;
+ while((m=re4.exec(txt))){
+  m[1].split(",").forEach(part=>{
+   const u=part.trim().split(/\s+/)[0];
+   try{const abs=new URL(u,url);if(abs.origin===self.location.origin){abs.hash="";found.add(abs.href);}}catch(_){}
+  });
+ }
  const list=[...found];
  for(let i=0;i<list.length;i+=6){
   await Promise.all(list.slice(i,i+6).map(u=>put(cache,u)));
@@ -46,7 +58,7 @@ async function downloadAll(){
  await put(cache,root);
  const res=await put(cache,index);
  // ملفات الشاشة نفسها: الصوت واللوجو والأيقونات
- for(const f of ["./welcome.mp3","./manifest.json","./icon-192.png","./icon-512.png","./ahmed-tv-logo.jpg","./logo.png","./banner.png"]){
+ for(const f of ["./welcome.mp3","./manifest.json","./icon-192.png","./icon-512.png","./ahmed-tv-logo.jpg","./logo.png","./banner.png","./banner.jpg","./banner.jpeg","./banner.webp","./Banner.png"]){
   try{await put(cache,new URL(f,self.registration.scope).href);}catch(_){}
  }
  if(!res)return;
