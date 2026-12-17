@@ -1,6 +1,6 @@
 const SCOPE=new URL(self.registration.scope).pathname;
 const PREFIX="ahmed-tv"+SCOPE.replace(/[^a-z0-9]+/gi,"-");
-const CACHE=PREFIX+"v15";
+const CACHE=PREFIX+"v16";
 async function put(cache,url){
  try{
   const res=await fetch(url,{cache:"reload"});
@@ -61,6 +61,7 @@ async function downloadAll(){
  for(const f of ["./welcome.mp3","./manifest.json","./icon-192.png","./icon-512.png","./ahmed-tv-logo.jpg","./logo.png","./banner.png","./banner.jpg","./banner.jpeg","./banner.webp","./Banner.png"]){
   try{await put(cache,new URL(f,self.registration.scope).href);}catch(_){}
  }
+ try{await put(cache,"https://raw.githubusercontent.com/Ahmed-TV/My-games/main/banner%20(1).webp");}catch(_){}
  if(!res)return;
  let txt="";
  try{txt=await res.text();}catch(_){return;}
